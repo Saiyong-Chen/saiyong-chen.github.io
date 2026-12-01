@@ -1,71 +1,159 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saiyong Chen | Personal Website</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #ffffff;
-            color: #222222;
-        }
+    <meta name="description"
+          content="Personal academic website of Saiyong Chen,
+          neuroscience researcher at the University of Lausanne.">
 
-        nav {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 30px;
-            padding: 25px;
-            border-bottom: 1px solid #dddddd;
-        }
+    <title>Saiyong Chen | Neuroscience Researcher</title>
 
-        nav a {
-            text-decoration: none;
-            color: #333333;
-        }
+    <link rel="stylesheet" href="css/style.css">
 
-        main {
-            text-align: center;
-            padding: 100px 20px;
-        }
-
-        h1 {
-            font-size: 48px;
-            font-weight: normal;
-        }
-
-        p {
-            font-size: 18px;
-            color: #666666;
-            line-height: 1.6;
-        }
-    </style>
+    <script src="js/timeline.js" defer></script>
 </head>
 
 <body>
 
-    <nav>
-        <a href="#">Saiyong</a>
-        <a href="#">Science</a>
-        <a href="#">Arts</a>
-        <a href="#">Sports</a>
-    </nav>
+    <!-- Website Header -->
+
+    <header class="site-header">
+
+        <h1>
+            <a href="index.html">Saiyong Chen</a>
+        </h1>
+
+        <p class="subtitle">Neuroscience Researcher</p>
+
+        <nav aria-label="Main navigation">
+            <a href="#bio">Bio</a>
+            <a href="#science">Science</a>
+            <a href="#arts">Arts</a>
+            <a href="#sports">Sports</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Homepage Timeline -->
 
     <main>
-        <h1>Saiyong Chen</h1>
 
-        <p>PhD Student in Neuroscience</p>
+        <section class="journey">
 
-        <p>University of Lausanne | CHUV | Switzerland</p>
+            <h2>My Academic Journey</h2>
 
-        <p>Exploring Neural Circuits, Emotion, and Memory</p>
+            <p class="instruction">
+                Click on a milestone to explore.
+            </p>
 
-        <p>Website under construction.</p>
+            <div id="timeline"
+                 aria-label="Academic timeline">
+            </div>
+
+        </section>
+
+
+        <!-- Bio Section -->
+
+        <section id="bio" class="content-section">
+
+            <h2>Bio</h2>
+
+            <p>
+                I am a PhD student at the University of
+                Lausanne and CHUV, Switzerland.
+            </p>
+
+            <p>
+                My research focuses on neuronal diversity,
+                connectivity, and plasticity, with a particular
+                interest in the neural circuits underlying
+                emotional memory and social buffering of fear.
+            </p>
+
+        </section>
+
+
+        <!-- Science Section -->
+
+        <section id="science" class="content-section">
+
+            <h2>Science</h2>
+
+            <p>
+                Exploring neuronal diversity,
+                connectivity, and plasticity.
+            </p>
+
+            <p>Research projects and publications coming soon.</p>
+
+        </section>
+
+
+        <!-- Arts Section -->
+
+        <section id="arts" class="content-section">
+
+            <h2>Arts</h2>
+
+            <p>Music, guitar, and creative works.</p>
+
+        </section>
+
+
+        <!-- Sports Section -->
+
+        <section id="sports" class="content-section">
+
+            <h2>Sports</h2>
+
+            <p>Running, hiking, and personal training logs.</p>
+
+        </section>
+
     </main>
 
+
+    <!-- Milestone Popup -->
+
+    <dialog id="event-dialog">
+
+        <button id="close-dialog"
+                class="close-button"
+                aria-label="Close window">
+            &times;
+        </button>
+
+        <p id="event-date" class="event-date"></p>
+
+        <h2 id="event-title"></h2>
+
+        <img id="event-image" alt="" hidden>
+
+        <p id="event-description"></p>
+
+        <a id="event-link"
+           target="_blank"
+           rel="noopener noreferrer"
+           hidden>
+            Learn more &rarr;
+        </a>
+
+    </dialog>
+
+
+    <!-- Footer -->
+
+    <footer>
+        <p>&copy; 2026 Saiyong Chen</p>
+    </footer>
+
 </body>
+
 </html>
