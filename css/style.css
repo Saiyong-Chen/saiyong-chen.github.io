@@ -307,3 +307,29 @@ footer {
         transition: none !important;
     }
 }
+
+/* ========================================
+   08. Neuronal Background
+   ======================================== */
+
+body {
+    background-color: #ffffff;
+    background-image: url("../Index_Background_Neuron.svg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.timeline-path {
+    stroke-width: 1.8;
+}
+
+/* Mobile background adaptation */
+
+@media (max-width: 600px) {
+    body {
+        background-size: auto 100vh;
+        background-attachment: scroll;
+    }
+}
