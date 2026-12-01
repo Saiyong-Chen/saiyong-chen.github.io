@@ -67,3 +67,14 @@ function renderTimeline() {
 }
 document.getElementById('close-dialog').onclick=()=>dialog.close();
 renderTimeline();
+
+// Center the navigation as a group using actual rendered font widths.
+function centerNavigation() {
+ const items = [...document.querySelectorAll('#navigation text')];
+ const gap = 46;
+ const widths = items.map(item => item.getComputedTextLength());
+ let x = (680 - widths.reduce((a,b)=>a+b,0) - gap*(items.length-1))/2;
+ items.forEach((item,i)=>{item.setAttribute('x',x); x += widths[i]+gap;});
+}
+centerNavigation();
+if (document.fonts) document.fonts.ready.then(centerNavigation);
