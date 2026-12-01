@@ -335,7 +335,8 @@ body {
 
 .site-header h1 {
     margin: 0;
-    font-size: 56px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 31pt;
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -1.5px;
