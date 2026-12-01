@@ -31,12 +31,18 @@ function openMilestone(event) {
  if(event.link) link.href = event.link; else link.removeAttribute('href');
  dialog.showModal();
 }
+function formatDate(event) {
+ const months = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+ const raw = String(event.month || '').trim().toLowerCase();
+ const n = /^\d{1,2}$/.test(raw) ? Number(raw) : months.indexOf(raw.slice(0,3))+1;
+ return n >= 1 && n <= 12 ? `${event.year}.${String(n).padStart(2,'0')}` : String(event.year);
+}
 function renderTimeline() {
  timeline.replaceChildren();
  const rows = Math.max(3, Math.ceil(milestones.length / 3));
  const height = 450 + (rows-3)*80;
  svg.setAttribute('viewBox', `0 0 680 ${height}`);
- document.getElementById('copyright').setAttribute('y',height-20);
+
  let d = 'M55,195';
  for(let row=0;row<rows;row++) {
   const y=195+row*80, forward=row%2===0;
@@ -53,8 +59,7 @@ function renderTimeline() {
   const g=add('g',{class:'milestone',role:'button',tabindex:0,'aria-haspopup':'dialog','aria-label':[event.month,event.year,event.title].filter(Boolean).join(' '),transform:`translate(${x} ${y})`});
   add('circle',{class:'hit',r:15},g);
   add('circle',{class:'st8',r:4},g);
-  add('text',{class:'st1 st5 st6',y:22,'text-anchor':'middle'},g,event.year);
-  if(event.month) add('text',{class:'st11 st5 st12',y:36,'text-anchor':'middle'},g,event.month.slice(0,3).toUpperCase());
+  add('text',{class:'st1 st5 st6',y:22,'text-anchor':'middle'},g,formatDate(event));
   g.addEventListener('click',()=>openMilestone(event));
   g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMilestone(event);}});
  });
