@@ -1,11 +1,11 @@
 // Add new milestones here, in chronological order.
 const milestones = [
  {year:'2015', month:'', shortTitle:'Lanzhou', title:'Lanzhou University', description:'Enrolled at Lanzhou University.'},
- {year:'2019', month:'', shortTitle:'Fudan', title:'Fudan University', description:'Enrolled at Fudan University.'},
+ {year:'2019', month:'', shortTitle:'Shanghai', title:'Fudan University', description:'Enrolled at Fudan University.'},
  {year:'2022', month:'February', shortTitle:'Publication', title:'The Journal of Neuroscience', description:'Publication in The Journal of Neuroscience.'},
  {year:'2022', month:'October', shortTitle:'Neuroscience Bulletin', title:'Neuroscience Bulletin', description:'Joined Neuroscience Bulletin.'},
  {year:'2023', month:'March', shortTitle:'Research Assistant', title:'Chengyu Li’s Lab', description:'Joined Chengyu Li’s Lab as a research assistant.'},
- {year:'2023', month:'November', shortTitle:'UNIL', title:'University of Lausanne', description:'Began PhD studies at the University of Lausanne.'},
+ {year:'2023', month:'November', shortTitle:'Lausanne', title:'University of Lausanne', description:'Began PhD studies at the University of Lausanne.'},
  {year:'2024', month:'August', shortTitle:'Publication', title:'Advanced Science', description:'Publication in Advanced Science.'}
 ];
 // Future segment: 0 = last milestone, 1 = arrow tip.
