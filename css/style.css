@@ -1,0 +1,309 @@
+
+/* ========================================
+   01. Global Design
+   ======================================== */
+
+:root {
+    --background: #ffffff;
+    --text: #222222;
+    --secondary: #666666;
+    --accent: #354b56;
+    --hover: #b76b43;
+    --border: #e5e5e5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* ========================================
+   02. Header and Navigation
+   ======================================== */
+
+.site-header {
+    text-align: center;
+    padding: 55px 20px 0;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 48px;
+    font-weight: 500;
+    letter-spacing: -1.5px;
+}
+
+.subtitle {
+    margin: 5px 0 25px;
+    font-size: 18px;
+    color: var(--secondary);
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 45px;
+    padding: 15px 0 25px;
+}
+
+nav a {
+    font-size: 16px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--hover);
+}
+
+
+/* ========================================
+   03. Academic Journey
+   ======================================== */
+
+.journey {
+    max-width: 1150px;
+    min-height: 65vh;
+    margin: 0 auto;
+    padding: 35px 35px 65px;
+    text-align: center;
+}
+
+.journey h2 {
+    font-size: 25px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.instruction {
+    font-size: 14px;
+    color: var(--secondary);
+    margin-bottom: 40px;
+}
+
+#timeline svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.timeline-path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.timeline-node {
+    cursor: pointer;
+    outline: none;
+}
+
+.node-dot {
+    fill: var(--accent);
+    transition: fill 0.2s ease;
+}
+
+.node-halo {
+    fill: transparent;
+    transition: fill 0.2s ease;
+}
+
+.timeline-node:hover .node-halo,
+.timeline-node:focus-visible .node-halo {
+    fill: #dce8ed;
+}
+
+.timeline-node:hover .node-dot,
+.timeline-node:focus-visible .node-dot {
+    fill: var(--hover);
+}
+
+.year-label {
+    fill: var(--text);
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.month-label {
+    fill: var(--secondary);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.future-label {
+    fill: var(--secondary);
+    font-size: 15px;
+    font-style: italic;
+}
+
+
+/* ========================================
+   04. Content Sections
+   ======================================== */
+
+.content-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 65px 25px;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 30px;
+}
+
+.content-section h2 {
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.content-section p {
+    color: var(--secondary);
+    font-size: 16px;
+}
+
+
+/* ========================================
+   05. Event Popup
+   ======================================== */
+
+#event-dialog {
+    width: min(600px, 90vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 40px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    color: var(--text);
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.15);
+}
+
+#event-dialog::backdrop {
+    background: rgba(20, 30, 40, 0.5);
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    color: var(--secondary);
+    cursor: pointer;
+}
+
+.event-date {
+    color: var(--secondary);
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#event-title {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+#event-description {
+    color: var(--secondary);
+}
+
+#event-image {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    margin: 15px 0;
+}
+
+#event-link {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   06. Footer
+   ======================================== */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    color: var(--secondary);
+    font-size: 13px;
+}
+
+
+/* ========================================
+   07. Mobile Adaptation
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        padding-top: 35px;
+    }
+
+    .site-header h1 {
+        font-size: 36px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+    }
+
+    nav {
+        gap: 25px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .journey {
+        padding: 25px 20px 50px;
+    }
+
+    #event-dialog {
+        padding: 25px;
+    }
+
+    #event-title {
+        font-size: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
