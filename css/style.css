@@ -5,7 +5,8 @@ body { margin: 0; background: #fff; color: #222; font-family: Helvetica, Arial, 
 .homepage > svg { display: block; width: min(100%, calc(100svh * 680 / 450)); height: auto; }
 .milestone, svg a { cursor: pointer; }
 .hit { fill: transparent; }
-.milestone:hover .hit, .milestone:focus-visible .hit { fill: #dce8ed; }
+.node-halo { fill: transparent; pointer-events: none; }
+.milestone:hover .node-halo, .milestone:focus-visible .node-halo { fill: #dce8ed; fill-opacity: 0.65; }
 .milestone:hover circle.st8, .milestone:focus-visible circle.st8 { fill: #b76b43; }
 svg a:hover text { fill: #b76b43; }
 .content { max-width: 900px; margin: auto; padding: 60px 25px; border-top: 1px solid #e5e5e5; }
@@ -17,7 +18,6 @@ dialog::backdrop { background: #17232b80; }
 
 /* Keep the original width as the timeline grows vertically. */
 #event-image { display: block; max-width: 100%; max-height: 350px; object-fit: contain; }
-#event-link { color: #354b56; }
 [hidden] { display: none !important; }
 
 /* Footer lives below the full-height homepage, outside the SVG. */
@@ -53,12 +53,26 @@ dialog::backdrop { background: #17232b80; }
 .event-copy hr {border:0;border-top:1px solid #e5e5e5;margin:16px 0;}
 #event-narrative,#event-paper {font-size:16px;font-weight:500;line-height:1.5;color:#354b56;margin:0 0 10px;}
 #event-paper {display:block;text-decoration:none;}
-#event-paper:hover,#event-link:hover {color:#b76b43;text-decoration:underline;}
 #event-authors {font-size:12px;color:#777;line-height:1.6;margin-bottom:20px;}
 .event-copy h4 {font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.4px;color:#777;margin:16px 0 6px;}
 #event-interest-list {padding-left:18px;margin:0;color:#354b56;font-size:15px;line-height:1.65;}
 #event-interest-list:has(li:only-child) {list-style:none;padding:0;}
-.event-footer {display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e5e5e5;padding-top:16px;margin-top:24px;gap:12px;}
-#event-link {font-size:14px;text-decoration:none;}
-#event-index {font-size:12px;color:#999;margin-left:auto;}
 @media(max-width:600px){#event-dialog{padding:20px;} .with-image .event-body{grid-template-columns:1fr;gap:22px;} #event-figure{max-width:340px;margin:auto;width:100%;} .event-copy h2{font-size:25px;} }
+
+/* V4.1: linked image with restrained zoom, clipped to its frame. */
+#event-image-source { display:block; overflow:hidden; }
+#event-image-source[href] { cursor:pointer; }
+#event-image-source:focus-visible { outline:2px solid #354b56; outline-offset:4px; }
+#event-image { transition:transform 250ms ease; }
+#event-image-source:focus-visible #event-image { transform:scale(1.04); }
+@media (hover:hover) and (pointer:fine) {
+  #event-image-source:hover #event-image { transform:scale(1.04); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #event-image { transition:none; }
+  #event-image-source:hover #event-image, #event-image-source:focus-visible #event-image { transform:none; }
+}
+#event-paper:hover { color:#b76b43; text-decoration:underline; }
+
+/* V4.1.1: replace the browser's focus outline with the existing keyboard-focus halo. */
+.milestone:focus { outline: none; }

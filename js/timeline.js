@@ -25,13 +25,13 @@ function openMilestone(event) {
  const figure=byId('event-figure'), image=byId('event-image'), source=byId('event-image-source');
  figure.hidden=!event.image; dialog.classList.toggle('with-image',!!event.image);
  if(event.image){image.src=event.image;image.alt=event.caption || event.title;}else image.removeAttribute('src');
- if(event.imageSource) source.href=event.imageSource; else source.removeAttribute('href');
+ const imageLink = event.imageLink || event.paperLink || event.link;
+ if(event.image && imageLink) { source.href=imageLink; source.setAttribute('aria-label', `Open ${event.title} website or paper (new tab)`); }
+ else { source.removeAttribute('href'); source.removeAttribute('aria-label'); }
  set('event-caption',event.caption);set('event-credit',event.imageCredit);
  const list=byId('event-interest-list');list.replaceChildren();byId('event-interests').hidden=!event.interests?.length;
  (event.interests || []).forEach(value=>{const li=document.createElement('li');li.textContent=value;list.append(li);});
  byId('event-supervisor-block').hidden=!event.supervisor;set('event-supervisor',event.supervisor);
- setLink('event-link',event.link,event.link ? (event.linkLabel || 'Learn more')+' ↗' : '');
- set('event-index',`${String(milestones.indexOf(event)+1).padStart(2,'0')} / ${String(milestones.length).padStart(2,'0')}`);
  dialog.showModal();dialog.scrollTop=0;
 }
 function formatDate(event) {
@@ -79,6 +79,7 @@ function renderTimeline() {
   const y=195+row*80;
   const g=add('g',{class:'milestone',role:'button',tabindex:0,'aria-haspopup':'dialog','aria-label':[event.month,event.year,event.title].filter(Boolean).join(' '),transform:`translate(${x} ${y})`});
   add('circle',{class:'hit',r:15},g);
+  add('circle',{class:'node-halo',r:11.25,'aria-hidden':'true'},g);
   add('circle',{class:'st8',r:4},g);
   add('text',{class:'milestone-title',y:-15,'text-anchor':'middle'},g,event.shortTitle || event.title);
   add('text',{class:'st1 st5 st6',y:22,'text-anchor':'middle'},g,formatDate(event));

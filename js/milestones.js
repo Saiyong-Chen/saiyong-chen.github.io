@@ -1,4 +1,5 @@
 // Add or edit academic milestones here, in chronological order.
+// image: local image path; link: institution website; paperLink: publication URL.
 const milestones = [
   {
     "year": "2015",
@@ -15,7 +16,6 @@ const milestones = [
     ],
     "supervisor": "Prof. Dr. Shengxiang Zhang",
     "link": "https://en.lzu.edu.cn/",
-    "linkLabel": "University Website",
     "image": "images/milestones/2015-lanzhou.webp",
     "caption": "Lanzhou University, Lanzhou"
   },
@@ -36,7 +36,6 @@ const milestones = [
     ],
     "supervisor": "Prof. Dr. Lei Xiao",
     "link": "https://www.fudan.edu.cn/en/",
-    "linkLabel": "University Website",
     "image": "images/milestones/2019-shanghai.webp",
     "caption": "Fudan University, Shanghai"
   },
@@ -69,8 +68,7 @@ const milestones = [
     "category": "Professional Experience",
     "subtitle": "Editorial Assistant",
     "description": "I worked as an editorial assistant at Neuroscience Bulletin, gaining professional experience in scientific publishing and editorial workflows.",
-    "link": "https://link.springer.com/journal/12264",
-    "linkLabel": "Journal Website"
+    "link": "https://link.springer.com/journal/12264"
   },
   {
     "year": "2023",
@@ -88,7 +86,6 @@ const milestones = [
     ],
     "supervisor": "Prof. Dr. Chengyu Li",
     "link": "http://english.cebsit.cas.cn/",
-    "linkLabel": "Institute Website",
     "image": "images/milestones/2023-research.webp",
     "caption": "Social Behavior in Macaques"
   },
@@ -110,11 +107,8 @@ const milestones = [
     ],
     "supervisor": "Prof. Dr. Ron Stoop",
     "link": "https://www.unil.ch/",
-    "linkLabel": "University Website",
-    "image": "https://wp.unil.ch/uniscope/files/2026/09/vue-aerienne-campus-et-lac-1024x768.jpg",
-    "caption": "University of Lausanne, Lausanne",
-    "imageCredit": "© Fabrice Ducrest / UNIL",
-    "imageSource": "https://wp.unil.ch/uniscope/vues-aeriennes-du-campus/"
+    "image": "images/milestones/2023-lausanne.webp",
+    "caption": "University of Lausanne, Lausanne"
   },
   {
     "year": "2024",
