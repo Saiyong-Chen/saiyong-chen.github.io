@@ -19,7 +19,7 @@ function openMilestone(event) {
  set('event-date', `${event.date || [event.month,event.year].filter(Boolean).join(' ')} / ${event.category || 'Milestone'}`);
  set('event-title',event.title); set('event-department',event.department); set('event-subtitle',event.subtitle);
  set('event-narrative',event.narrative); set('event-description',event.description);
- setLink('event-paper',event.paperLink,event.paperTitle ? event.paperTitle+' ↗' : '');
+ setLink('event-paper',event.paperLink,event.paperTitle || '');
  const authors=byId('event-authors'); authors.replaceChildren(); authors.hidden=!event.authors?.length;
  (event.authors || []).forEach((name,i)=>{ if(i) authors.append(', '); const node=document.createElement(name==='Saiyong Chen'?'strong':'span'); node.textContent=name; authors.append(node); });
  const figure=byId('event-figure'), image=byId('event-image'), source=byId('event-image-source');

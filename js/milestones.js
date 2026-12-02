@@ -57,7 +57,7 @@ const milestones = [
       "Lei Xiao"
     ],
     "image": "images/milestones/2022-jneurosci.webp",
-    "caption": "PVN oxytocin neurons"
+    "caption": "Magnocellular and Parvocellular Oxytocin Neurons in the PVN"
   },
   {
     "year": "2022",
@@ -133,6 +133,6 @@ const milestones = [
       "Lei Xiao"
     ],
     "image": "images/milestones/2024-advanced-science.webp",
-    "caption": "OTR neurons and dopamine neurons in the SNc"
+    "caption": "OTR Neurons and Dopamine Neurons in the SNc"
   }
 ];
