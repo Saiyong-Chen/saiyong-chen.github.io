@@ -1,13 +1,3 @@
-// Add new milestones here, in chronological order.
-const milestones = [
- {year:'2015', month:'', shortTitle:'Lanzhou', title:'Lanzhou University', description:'Enrolled at Lanzhou University.'},
- {year:'2019', month:'', shortTitle:'Shanghai', title:'Fudan University', description:'Enrolled at Fudan University.'},
- {year:'2022', month:'February', shortTitle:'Publication', title:'The Journal of Neuroscience', description:'Publication in The Journal of Neuroscience.'},
- {year:'2022', month:'October', shortTitle:'Neuroscience Bulletin', title:'Neuroscience Bulletin', description:'Joined Neuroscience Bulletin.'},
- {year:'2023', month:'March', shortTitle:'Research Assistant', title:'Chengyu Li’s Lab', description:'Joined Chengyu Li’s Lab as a research assistant.'},
- {year:'2023', month:'November', shortTitle:'Lausanne', title:'University of Lausanne', description:'Began PhD studies at the University of Lausanne.'},
- {year:'2024', month:'August', shortTitle:'Publication', title:'Advanced Science', description:'Publication in Advanced Science.'}
-];
 // Future segment: 0 = last milestone, 1 = arrow tip.
 // Change this value to choose where the dark line becomes grey.
 const futureTransition = 0.25;
@@ -23,16 +13,26 @@ function add(tag, attrs, parent = timeline, text = '') {
  return el;
 }
 function openMilestone(event) {
- document.getElementById('event-date').textContent = [event.month,event.year].filter(Boolean).join(' ');
- document.getElementById('event-title').textContent = event.title;
- document.getElementById('event-description').textContent = event.description;
- const image = document.getElementById('event-image');
- image.hidden = !event.image;
- if(event.image) { image.src = event.image; image.alt = event.title; } else image.removeAttribute('src');
- const link = document.getElementById('event-link');
- link.hidden = !event.link;
- if(event.link) link.href = event.link; else link.removeAttribute('href');
- dialog.showModal();
+ const byId = id => document.getElementById(id);
+ const set = (id, value) => { const el = byId(id); el.textContent = value || ''; el.hidden = !value; return el; };
+ const setLink = (id, url, label) => { const el = set(id, label); el.hidden = !url; if(url) el.href=url; else el.removeAttribute('href'); };
+ set('event-date', `${event.date || [event.month,event.year].filter(Boolean).join(' ')} / ${event.category || 'Milestone'}`);
+ set('event-title',event.title); set('event-department',event.department); set('event-subtitle',event.subtitle);
+ set('event-narrative',event.narrative); set('event-description',event.description);
+ setLink('event-paper',event.paperLink,event.paperTitle ? event.paperTitle+' ↗' : '');
+ const authors=byId('event-authors'); authors.replaceChildren(); authors.hidden=!event.authors?.length;
+ (event.authors || []).forEach((name,i)=>{ if(i) authors.append(', '); const node=document.createElement(name==='Saiyong Chen'?'strong':'span'); node.textContent=name; authors.append(node); });
+ const figure=byId('event-figure'), image=byId('event-image'), source=byId('event-image-source');
+ figure.hidden=!event.image; dialog.classList.toggle('with-image',!!event.image);
+ if(event.image){image.src=event.image;image.alt=event.caption || event.title;}else image.removeAttribute('src');
+ if(event.imageSource) source.href=event.imageSource; else source.removeAttribute('href');
+ set('event-caption',event.caption);set('event-credit',event.imageCredit);
+ const list=byId('event-interest-list');list.replaceChildren();byId('event-interests').hidden=!event.interests?.length;
+ (event.interests || []).forEach(value=>{const li=document.createElement('li');li.textContent=value;list.append(li);});
+ byId('event-supervisor-block').hidden=!event.supervisor;set('event-supervisor',event.supervisor);
+ setLink('event-link',event.link,event.link ? (event.linkLabel || 'Learn more')+' ↗' : '');
+ set('event-index',`${String(milestones.indexOf(event)+1).padStart(2,'0')} / ${String(milestones.length).padStart(2,'0')}`);
+ dialog.showModal();dialog.scrollTop=0;
 }
 function formatDate(event) {
  const months = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];

@@ -33,3 +33,32 @@ dialog::backdrop { background: #17232b80; }
 .milestone-title { font-family: Arial, sans-serif; font-size: 11px; fill: #777; }
 .future-path { fill: none; stroke: #b8bfc1; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .future-node { fill: white; stroke: #354b56; stroke-width: 1.4; }
+
+/* V4.0: shared academic milestone popup */
+#event-dialog { width:min(92vw,600px); max-height:90dvh; padding:32px; border-radius:4px; color:#222; font-family:Helvetica,Arial,sans-serif; overflow:auto; }
+#event-dialog.with-image { width:min(94vw,900px); }
+.event-header {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;}
+#event-date {font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#777;margin:0;}
+#close-dialog {float:none;color:#777;line-height:1;padding:0 4px;}
+.event-body {display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:start;}
+.with-image .event-body {grid-template-columns:minmax(0, 39fr) minmax(0,61fr);}
+#event-figure {margin:0;min-width:0;}
+#event-image {display:block;width:100%;max-width:none;max-height:none;aspect-ratio:3/4;object-fit:cover;}
+#event-caption,#event-credit {display:block;font-size:12px;color:#777;line-height:1.5;margin-top:7px;}
+#event-credit {font-size:11px;}
+.event-copy h2 {font-size:28px;font-weight:500;line-height:1.2;margin:0 0 8px;}
+.event-copy p {font-size:15px;line-height:1.7;margin:0 0 12px;color:#555;}
+#event-department {color:#354b56;line-height:1.45;}
+#event-subtitle {font-size:16px;color:#666;}
+.event-copy hr {border:0;border-top:1px solid #e5e5e5;margin:16px 0;}
+#event-narrative,#event-paper {font-size:16px;font-weight:500;line-height:1.5;color:#354b56;margin:0 0 10px;}
+#event-paper {display:block;text-decoration:none;}
+#event-paper:hover,#event-link:hover {color:#b76b43;text-decoration:underline;}
+#event-authors {font-size:12px;color:#777;line-height:1.6;margin-bottom:20px;}
+.event-copy h4 {font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.4px;color:#777;margin:16px 0 6px;}
+#event-interest-list {padding-left:18px;margin:0;color:#354b56;font-size:15px;line-height:1.65;}
+#event-interest-list:has(li:only-child) {list-style:none;padding:0;}
+.event-footer {display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e5e5e5;padding-top:16px;margin-top:24px;gap:12px;}
+#event-link {font-size:14px;text-decoration:none;}
+#event-index {font-size:12px;color:#999;margin-left:auto;}
+@media(max-width:600px){#event-dialog{padding:20px;} .with-image .event-body{grid-template-columns:1fr;gap:22px;} #event-figure{max-width:340px;margin:auto;width:100%;} .event-copy h2{font-size:25px;} }
