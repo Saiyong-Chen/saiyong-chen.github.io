@@ -150,3 +150,11 @@
 /* V6.2.1 responsive photographic thumbnails */
 @media(max-width:760px){.photo-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}}
 @media(max-width:420px){.photo-content{grid-template-columns:minmax(0,1fr);}}
+
+/* V6.2.2 — standalone photo view inside the current tab */
+.arts-page.viewing-photo {background:#151515;}
+.photo-page-view {width:100%; min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:16px; box-sizing:border-box;}
+.photo-page-image {display:grid; place-items:center; border:0; padding:0; background:none; cursor:zoom-out; max-width:100%;}
+.photo-page-image img {display:block; width:auto; height:auto; max-width:calc(100vw - 32px); max-height:calc(100dvh - 32px); object-fit:contain;}
+.photo-page-image:focus:not(:focus-visible) {outline:none;}
+.photo-page-image:focus-visible {outline:2px solid #fff; outline-offset:4px;}

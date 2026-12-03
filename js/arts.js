@@ -48,25 +48,57 @@ if (!photos.length) photoPanel.append(el('p', 'empty-arts', 'More to come…'));
 else {
   const timeline = el('div', 'photography-timeline');
   const frames = [];
-  let current = 0;
+  // A separate in-tab view, not a modal or new window.
+  const viewer = el('main','photo-page-view');
+  viewer.hidden = true;
+  const viewButton = el('button','photo-page-image');
+  viewButton.type = 'button';
+  viewButton.setAttribute('aria-label','Return to Photography');
+  const viewImage = el('img');
+  viewButton.append(viewImage); viewer.append(viewButton);
+  document.body.append(viewer);
+  const galleryParts = [...document.body.children].filter(node => ['HEADER','MAIN','FOOTER'].includes(node.tagName) && node !== viewer);
+  let viewing = false, lastFrame = null, returning = false;
+  const galleryUrl = () => location.pathname + location.search + '#photography';
+  history.scrollRestoration = 'manual';
   function showPhoto(index) {
-    current = (index + frames.length) % frames.length;
-    full.src = frames[current].src;
-    full.alt = frames[current].title;
+    const frame = frames[index]; if (!frame) return;
+    activate(document.getElementById('tab-photo'));
+    lastFrame = frame; viewing = true; returning = false;
+    galleryParts.forEach(node => node.hidden = true);
+    viewImage.src = frame.src; viewImage.alt = frame.title;
+    viewer.hidden = false;
+    document.body.classList.add('viewing-photo');
+    window.scrollTo({top:0,behavior:'instant'});
+    viewButton.focus({preventScroll:true});
   }
-  const prev = el('button', 'photo-prev', '‹');
-  const next = el('button', 'photo-next', '›');
-  for (const [button,label,step] of [[prev,'Previous photo',-1],[next,'Next photo',1]]) {
-    button.type='button'; button.setAttribute('aria-label',label);
-    button.addEventListener('click',()=>showPhoto(current+step));
-    dialog.append(button);
+  function restoreGallery(scrollY) {
+    viewing = false; returning = false; viewer.hidden = true;
+    document.body.classList.remove('viewing-photo');
+    galleryParts.forEach(node => node.hidden = false);
+    activate(document.getElementById('tab-photo'));
+    lastFrame?.button.focus({preventScroll:true});
+    window.scrollTo({top:scrollY || 0,behavior:'instant'});
   }
-  const hidePhotoNav = () => {prev.hidden=true; next.hidden=true;};
-  hidePhotoNav();
-  dialog.addEventListener('close',hidePhotoNav);
-  dialog.addEventListener('keydown',e=>{
-    if(prev.hidden)return;
-    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(current+(e.key==='ArrowLeft'?-1:1));}
+  function openPhoto(index) {
+    const scrollY = window.scrollY;
+    history.replaceState({photoGallery:true,scrollY},'',galleryUrl());
+    history.pushState({photoView:true,index,scrollY,fromGallery:true},'',galleryUrl()+'-image-'+(index+1));
+    showPhoto(index);
+  }
+  function returnToGallery() {
+    if (!viewing || returning) return;
+    returning = true;
+    if (history.state?.fromGallery) history.back();
+    else { history.replaceState({photoGallery:true,scrollY:0},'',galleryUrl()); restoreGallery(0); }
+  }
+  viewButton.addEventListener('click',returnToGallery);
+  document.addEventListener('keydown',e=>{
+    if(viewing && (e.key==='Escape'||e.key==='Backspace')) {e.preventDefault();returnToGallery();}
+  });
+  window.addEventListener('popstate',e=>{
+    if(e.state?.photoView && frames[e.state.index]) showPhoto(e.state.index);
+    else if(viewing || e.state?.photoGallery) restoreGallery(e.state?.scrollY || 0);
   });
   // Group photographs by date, with up to three thumbnails per row.
   const byDate = new Map();
@@ -85,15 +117,19 @@ else {
         const tile=el('figure','photo-tile');
         const button=el('button','photo-image-button');button.type='button';button.setAttribute('aria-label',`View ${w.title || 'photo'}`);
         const img=el('img');img.src=src;img.alt=w.title || '';img.loading='lazy';img.decoding='async';
-        const index=frames.push({src,title:w.title || ''})-1;
+        const index=frames.push({src,title:w.title || '',button})-1;
         button.append(img);tile.append(button);
         if(w.title)tile.append(el('figcaption','photo-title',w.title));
         if(w.location)tile.append(el('p','photo-location',w.location));
         content.append(tile);
-        button.addEventListener('click',()=>{showPhoto(index);prev.hidden=next.hidden=frames.length<2;dialog.showModal();});
+        button.addEventListener('click',()=>openPhoto(index));
       }
     }
     item.append(date,tick,content);timeline.append(item);
   }
   photoPanel.append(timeline);
+  // Restore a refreshed or directly linked photo view safely.
+  const match = location.hash.match(/^#photography-image-(\d+)$/);
+  if(match && frames[Number(match[1])-1]) showPhoto(Number(match[1])-1);
+  else if(location.hash === '#photography') restoreGallery(history.state?.scrollY || 0);
 }
