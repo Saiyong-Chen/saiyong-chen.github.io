@@ -1,0 +1,9 @@
+// Add works here. Dates MUST use YYYY-MM-DD; newest automatically appears first.
+// source paths are relative to arts.html. File names are case-sensitive on GitHub.
+window.artworks = [
+  { type: 'audio', title: 'Start from Little Star', date: '2017-07-20', source: 'media/audio/start-from-little-star.mp3', waveform: 'media/audio/start-from-little-star.json', pinToBottom: true },
+  { type: 'audio', title: '旅行 (Traveling)', composer: '许巍', date: '2016-05-02', source: 'media/audio/traveling.mp3', waveform: 'media/audio/traveling.json' },
+  { type: 'video', title: 'Canon in D', composer: 'Johann Pachelbel', date: '2026-01-21', source: 'media/video/canon-in-d.mp4' },
+  // { type: 'photo', title: 'Title', date: '2026-12-03', source: 'images/arts/photo.webp' },
+  // { type: 'other', title: 'Title', date: '2026-12-03', source: 'images/arts/work.webp', description: 'Optional description' },
+];
