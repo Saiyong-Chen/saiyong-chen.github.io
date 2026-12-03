@@ -39,4 +39,51 @@ function audioRow(w){
 function videoRow(w){const row=el('article','music-item video-item'),frame=el('div'),v=el('video','video-frame');v.controls=true;v.preload='auto';v.playsInline=true;v.src=w.source;if(w.poster)v.poster=w.poster;const status=el('p','media-status');v.addEventListener('error',()=>status.textContent='Video unavailable. Please check the media file.');frame.append(v,status);register(v);row.append(frame,metadata(w));return row;}
 const music=document.getElementById('panel-music');works.filter(w=>['audio','video'].includes(w.type)).forEach(w=>music.append(w.type==='audio'?audioRow(w):videoRow(w)));if(!music.children.length)music.append(el('p','empty-arts','More to come…'));
 const dialog=el('dialog');dialog.id='art-lightbox';const close=el('button','','×');close.type='button';close.setAttribute('aria-label','Close image');const full=el('img');dialog.append(close,full);document.body.append(dialog);close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
-for(const [id,type] of [['photo','photo'],['other','other']]){const panel=document.getElementById('panel-'+id),entries=works.filter(w=>w.type===type);if(!entries.length){panel.append(el('p','empty-arts','More to come…'));continue;}const gallery=el('div','gallery');entries.forEach(w=>{const item=el('article','art-work'),button=el('button'),img=el('img');button.type='button';button.setAttribute('aria-label',`View ${w.title}`);img.src=w.source;img.alt=w.title;img.loading='lazy';button.append(img);button.addEventListener('click',()=>{full.src=w.source;full.alt=w.title;dialog.showModal();});item.append(button,metadata(w));gallery.append(item);});panel.append(gallery);}
+for(const [id,type] of [['other','other']]){const panel=document.getElementById('panel-'+id),entries=works.filter(w=>w.type===type);if(!entries.length){panel.append(el('p','empty-arts','More to come…'));continue;}const gallery=el('div','gallery');entries.forEach(w=>{const item=el('article','art-work'),button=el('button'),img=el('img');button.type='button';button.setAttribute('aria-label',`View ${w.title}`);img.src=w.source;img.alt=w.title;img.loading='lazy';button.append(img);button.addEventListener('click',()=>{full.src=w.source;full.alt=w.title;dialog.showModal();});item.append(button,metadata(w));gallery.append(item);});panel.append(gallery);}
+
+// V6.2 — continuous photographic timeline (newest first).
+const photoPanel = document.getElementById('panel-photo');
+const photos = works.filter(w => w.type === 'photo');
+if (!photos.length) photoPanel.append(el('p', 'empty-arts', 'More to come…'));
+else {
+  const timeline = el('div', 'photography-timeline');
+  const frames = [];
+  let current = 0;
+  function showPhoto(index) {
+    current = (index + frames.length) % frames.length;
+    full.src = frames[current].src;
+    full.alt = frames[current].title;
+  }
+  const prev = el('button', 'photo-prev', '‹');
+  const next = el('button', 'photo-next', '›');
+  for (const [button,label,step] of [[prev,'Previous photo',-1],[next,'Next photo',1]]) {
+    button.type='button'; button.setAttribute('aria-label',label);
+    button.addEventListener('click',()=>showPhoto(current+step));
+    dialog.append(button);
+  }
+  const hidePhotoNav = () => {prev.hidden=true; next.hidden=true;};
+  hidePhotoNav();
+  dialog.addEventListener('close',hidePhotoNav);
+  dialog.addEventListener('keydown',e=>{
+    if(prev.hidden)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(current+(e.key==='ArrowLeft'?-1:1));}
+  });
+  for(const w of photos){
+    const item=el('article','photo-entry');
+    const date=el('time','photo-date',w.date.replaceAll('-','/'));date.dateTime=w.date;
+    const tick=el('span','photo-tick');tick.setAttribute('aria-hidden','true');
+    const content=el('div','photo-content');
+    const sources=Array.isArray(w.images)&&w.images.length?w.images:[w.source];
+    for(const src of sources.filter(Boolean)){
+      const button=el('button','photo-image-button');button.type='button';button.setAttribute('aria-label',`View ${w.title}`);
+      const img=el('img');img.src=src;img.alt=w.title;img.loading='lazy';img.decoding='async';
+      const index=frames.push({src,title:w.title})-1;
+      button.append(img);content.append(button);
+      button.addEventListener('click',()=>{showPhoto(index);prev.hidden=next.hidden=frames.length<2;dialog.showModal();});
+    }
+    if(w.title)content.append(el('p','photo-title',w.title));
+    if(w.location)content.append(el('p','photo-location',w.location));
+    item.append(date,tick,content);timeline.append(item);
+  }
+  photoPanel.append(timeline);
+}
