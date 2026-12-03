@@ -68,21 +68,31 @@ else {
     if(prev.hidden)return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showPhoto(current+(e.key==='ArrowLeft'?-1:1));}
   });
-  for(const w of photos){
+  // Group photographs by date, with up to three thumbnails per row.
+  const byDate = new Map();
+  for (const w of photos) {
+    if (!byDate.has(w.date)) byDate.set(w.date, []);
+    byDate.get(w.date).push(w);
+  }
+  for (const [day, entries] of byDate) {
     const item=el('article','photo-entry');
-    const date=el('time','photo-date',w.date.replaceAll('-','/'));date.dateTime=w.date;
+    const date=el('time','photo-date',day.replaceAll('-','/'));date.dateTime=day;
     const tick=el('span','photo-tick');tick.setAttribute('aria-hidden','true');
     const content=el('div','photo-content');
-    const sources=Array.isArray(w.images)&&w.images.length?w.images:[w.source];
-    for(const src of sources.filter(Boolean)){
-      const button=el('button','photo-image-button');button.type='button';button.setAttribute('aria-label',`View ${w.title}`);
-      const img=el('img');img.src=src;img.alt=w.title;img.loading='lazy';img.decoding='async';
-      const index=frames.push({src,title:w.title})-1;
-      button.append(img);content.append(button);
-      button.addEventListener('click',()=>{showPhoto(index);prev.hidden=next.hidden=frames.length<2;dialog.showModal();});
+    for (const w of entries) {
+      const sources=Array.isArray(w.images)&&w.images.length?w.images:[w.source];
+      for (const src of sources.filter(Boolean)) {
+        const tile=el('figure','photo-tile');
+        const button=el('button','photo-image-button');button.type='button';button.setAttribute('aria-label',`View ${w.title || 'photo'}`);
+        const img=el('img');img.src=src;img.alt=w.title || '';img.loading='lazy';img.decoding='async';
+        const index=frames.push({src,title:w.title || ''})-1;
+        button.append(img);tile.append(button);
+        if(w.title)tile.append(el('figcaption','photo-title',w.title));
+        if(w.location)tile.append(el('p','photo-location',w.location));
+        content.append(tile);
+        button.addEventListener('click',()=>{showPhoto(index);prev.hidden=next.hidden=frames.length<2;dialog.showModal();});
+      }
     }
-    if(w.title)content.append(el('p','photo-title',w.title));
-    if(w.location)content.append(el('p','photo-location',w.location));
     item.append(date,tick,content);timeline.append(item);
   }
   photoPanel.append(timeline);
