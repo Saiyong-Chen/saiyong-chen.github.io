@@ -170,3 +170,11 @@
 .photo-page-view[hidden], .photo-page-view [hidden], .photo-live-preview[hidden] {display:none!important;}
 @media(max-width:760px){.photo-series-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}}
 @media(max-width:420px){.photo-series-grid{grid-template-columns:minmax(0,1fr);}}
+
+/* V7.0 — shared equal-centre category navigation */
+.arts-tabs {position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:660px;margin:0 auto 28px;gap:0;align-items:end;border-bottom:0;}
+.arts-tabs::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(1028px,calc(100vw - 72px));height:1px;background:#dedbd5;pointer-events:none;}
+.arts-tabs button {justify-self:center;padding:12px 3px;position:relative;z-index:1;white-space:nowrap;}
+.arts-tabs button[aria-selected=true]{color:#b76b43;border-bottom-color:#b76b43;}
+.arts-tabs button:focus-visible{outline:2px solid #354b56;outline-offset:3px;}
+@media(max-width:760px){.arts-tabs::after{width:calc(100vw - 40px);}.arts-tabs button{font-size:clamp(12px,3.5vw,16px);}}

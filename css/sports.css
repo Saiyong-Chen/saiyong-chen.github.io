@@ -1,0 +1,40 @@
+/* Sports V7.0 */
+.sports-tabs button{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:8px;}
+.sports-tabs button svg{width:22px;height:22px;color:#354b56;flex:none;}
+.sports-tabs button:hover svg,.sports-tabs button[aria-selected=true] svg{color:#b76b43;}
+.hike-entry{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:28px;padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid #dedbd5;align-items:start;}
+.hike-entry:last-child{border-bottom:0;margin-bottom:0;}
+.hike-entry h2{font-size:23px;font-weight:500;color:#354b56;margin:0 0 7px;line-height:1.25;}
+.hike-date{font-size:13px;color:#777;margin:0 0 7px;}
+.hike-location{font-size:15px;color:#555;margin:0;}
+.hike-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;border-top:1px solid #dedbd5;margin-top:15px;padding-top:15px;}
+.hike-stat span,.running-totals span{display:block;font-size:13px;color:#777;}
+.hike-stat strong{display:block;font-size:21px;font-weight:400;color:#354b56;margin-top:4px;}
+.hike-cover{background:#eeece6;}
+.hike-no-cover{aspect-ratio:4/3;display:grid;place-items:center;background:#eeece6;color:#777;font-size:14px;}
+.running-section{padding:12px 0;border-bottom:1px solid #dedbd5;}
+.running-section:first-child{padding-top:0;}
+.running-section:last-child{border-bottom:0;}
+.running-section h2{font-size:20px;font-weight:500;color:#354b56;margin:0 0 8px;}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.section-heading>span{font-size:12px;color:#777;}
+.running-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.running-totals p{margin:4px 0 0;color:#777;font-size:14px;}
+.running-totals strong{color:#354b56;font-size:32px;font-weight:500;font-variant-numeric:tabular-nums;}
+#running-year{border:0;background:transparent;color:#777;font:inherit;font-size:14px;cursor:pointer;}
+.monthly-chart{height:170px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:8px 0 0;position:relative;}
+.monthly-chart::before{content:"";position:absolute;inset:8px 0 24px;background:linear-gradient(to top,#dedbd5 1px,transparent 1px),linear-gradient(to top,transparent calc(50% - .5px),#e7e3dc calc(50% - .5px),#e7e3dc calc(50% + .5px),transparent calc(50% + .5px));pointer-events:none;}
+.month-column{position:relative;display:grid;grid-template-rows:minmax(0,1fr) 24px;min-width:0;text-align:center;}
+.month-bar-space{position:relative;display:flex;align-items:end;justify-content:center;min-height:0;}
+.month-bar{display:block;width:min(36%,30px);background:#354b56;min-height:0;}
+.month-column:hover .month-bar,.month-column:focus .month-bar{background:#b76b43;}
+.month-name{font-size:12px;color:#777;align-self:end;padding-bottom:2px;}
+.month-tooltip{display:none;position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;background:#354b56;color:#fff;padding:4px 7px;font-size:12px;}
+.month-column:hover .month-tooltip,.month-column:focus .month-tooltip{display:block;}
+.running-table-wrap{overflow-x:auto;}
+.running-table{width:100%;border-collapse:collapse;font-size:14px;color:#555;font-variant-numeric:tabular-nums;}
+.running-table th,.running-table td{padding:11px 8px;text-align:left;border-bottom:1px solid #e7e3dc;white-space:nowrap;}
+.running-table th{font-weight:400;color:#777;font-size:13px;}
+.running-table td:first-child,.running-table th:first-child{padding-left:0;}
+.running-status{font-size:13px;color:#777;margin:10px 0;}
+@media(max-width:600px){.hike-entry{grid-template-columns:1fr;gap:15px;padding-bottom:22px;margin-bottom:22px;}.hike-entry h2{font-size:20px;}.hike-stat strong{font-size:19px;}.running-totals strong{font-size:26px;}.month-name{font-size:10px;}.monthly-chart{gap:3px;height:150px;}.running-table{font-size:12px;}.running-table td,.running-table th{padding:9px 5px;}}

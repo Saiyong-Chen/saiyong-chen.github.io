@@ -1,0 +1,40 @@
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+const tabs=[...document.querySelectorAll('.sports-tabs button')];
+const parts=[...document.querySelectorAll('body > header,body > main,body > footer')];
+let selected='hiking',viewing=false,returning=false,frames=[],lastFrame=null,runLoaded=false;
+const stops=[];
+function stopPreviews(){stops.forEach(fn=>fn());}
+function activate(name){selected=name;stopPreviews();tabs.forEach(t=>{const yes=t.id==='sport-'+name;t.setAttribute('aria-selected',String(yes));t.tabIndex=yes?0:-1;$(t.getAttribute('aria-controls')).hidden=!yes;});if(name==='running'&&!runLoaded)loadRuns();}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>{activate(t.id.slice(6));history.replaceState(null,'','#'+selected);});t.addEventListener('keydown',e=>{let j;if(e.key==='ArrowRight')j=(i+1)%3;else if(e.key==='ArrowLeft')j=(i+2)%3;else if(e.key==='Home')j=0;else if(e.key==='End')j=2;else return;e.preventDefault();tabs[j].click();tabs[j].focus();});});
+// Same-tab original-image viewer, with History API and preserved scroll position.
+const viewer=el('main','photo-page-view');viewer.hidden=true;
+const full=el('button','photo-page-image');full.type='button';full.setAttribute('aria-label','Return to Hiking');
+const image=el('img'),video=el('video','photo-view-video');video.playsInline=true;video.preload='none';video.hidden=true;
+const replay=el('button','photo-live-replay','◉ LIVE · Play with sound');replay.type='button';replay.hidden=true;
+full.append(image,video);viewer.append(full,replay);document.body.append(viewer);
+let playId=0;
+function stopVideo(){++playId;video.pause();video.hidden=true;image.hidden=false;video.removeAttribute('src');video.load();}
+function playVideo(sound=false){if(!viewing||!lastFrame?.live)return;stopVideo();const id=playId;video.muted=!sound;video.src=lastFrame.live;video.play().then(()=>{if(id===playId&&viewing&&!video.paused){video.hidden=false;image.hidden=true;}}).catch(()=>{if(id===playId)stopVideo();});}
+video.addEventListener('ended',stopVideo);replay.addEventListener('click',()=>playVideo(true));
+function show(index){const frame=frames[index];if(!frame)return;activate('hiking');stopVideo();lastFrame=frame;viewing=true;returning=false;parts.forEach(n=>n.hidden=true);image.src=frame.src;image.alt=frame.title;viewer.hidden=false;document.body.classList.add('viewing-photo');window.scrollTo({top:0,behavior:'instant'});full.focus({preventScroll:true});replay.hidden=!frame.live;if(frame.live&&!matchMedia('(prefers-reduced-motion: reduce)').matches)playVideo();}
+function restore(y=0){stopVideo();viewing=false;returning=false;viewer.hidden=true;document.body.classList.remove('viewing-photo');parts.forEach(n=>n.hidden=false);activate('hiking');lastFrame?.button.focus({preventScroll:true});window.scrollTo({top:y,behavior:'instant'});}
+function open(index){const scrollY=window.scrollY;history.replaceState({hikeGallery:true,scrollY},'','#hiking');history.pushState({hikeView:true,index,fromGallery:true},'','#hiking-image-'+(index+1));show(index);}
+function back(){if(!viewing||returning)return;returning=true;if(history.state?.fromGallery)history.back();else{history.replaceState({hikeGallery:true,scrollY:0},'','#hiking');restore();}}
+full.addEventListener('click',back);document.addEventListener('keydown',e=>{if(viewing&&['Escape','Backspace'].includes(e.key)){e.preventDefault();back();}});
+history.scrollRestoration='manual';
+window.addEventListener('popstate',e=>{if(e.state?.hikeView&&frames[e.state.index])show(e.state.index);else if(viewing||e.state?.hikeGallery)restore(e.state?.scrollY||0);else activate(['running','others'].includes(location.hash.slice(1))?location.hash.slice(1):'hiking');});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopPreviews();stopVideo();}});
+function cover(w){if(!w.source)return el('div','hike-no-cover','No cover photo');const b=el('button','photo-image-button hike-cover');b.type='button';b.setAttribute('aria-label','View '+w.title);const im=el('img');im.src=w.source;im.alt=w.title;im.loading='lazy';im.decoding='async';b.append(im);const idx=frames.push({src:w.source,live:w.liveSource,title:w.title,button:b})-1;b.addEventListener('click',()=>open(idx));if(w.liveSource){const v=el('video','photo-live-preview');v.muted=true;v.playsInline=true;v.preload='none';v.hidden=true;b.append(v,el('span','photo-live-mark','◉ LIVE'));let id=0;function stop(){++id;v.pause();v.hidden=true;v.removeAttribute('src');v.load();}stops.push(stop);b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;stopPreviews();const token=id;v.src=w.liveSource;v.play().then(()=>{if(token===id&&!v.paused)v.hidden=false;}).catch(()=>{if(token===id)stop();});});b.addEventListener('pointerleave',stop);v.addEventListener('ended',stop);}return b;}
+const hikes=[...(window.activities||[])].filter(w=>w.type==='hiking').sort((a,b)=>b.date.localeCompare(a.date));
+for(const w of hikes){const row=el('article','hike-entry'),info=el('div');info.append(el('h2','',w.title),el('p','hike-date',w.date.replaceAll('-','/')));if(w.location)info.append(el('p','hike-location',w.location));const stats=el('div','hike-stats');for(const [label,value,unit] of [['Distance',w.distance,' km'],['Elevation gain',w.elevationGain,' m'],['Duration',w.duration,''],['Max altitude',w.maxAltitude,' m']]){const d=el('div','hike-stat');d.append(el('span','',label),el('strong','',value==null?'—':typeof value==='number'?value.toLocaleString('en-US')+unit:value));stats.append(d);}info.append(stats);row.append(cover(w),info);$('panel-hiking').append(row);}
+if(!hikes.length)$('panel-hiking').append(el('p','empty-arts','More to come…'));
+let runs=[];
+function chart(){const year=$('running-year').value,values=RunningData.monthly(runs,year),max=Math.max(1,...values),target=$('monthly-chart');target.replaceChildren();['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].forEach((m,i)=>{const c=el('div','month-column');c.tabIndex=0;c.setAttribute('aria-label',`${m}: ${values[i].toFixed(2)} km`);const space=el('div','month-bar-space'),bar=el('span','month-bar');bar.style.height=100*values[i]/max+'%';space.append(bar);c.append(space,el('span','month-name',m),el('span','month-tooltip',`${m}: ${values[i].toFixed(2)} km`));target.append(c);});}
+function renderRuns(){const {distance,duration}=RunningData.stats(runs);$('total-distance').textContent=distance.toFixed(1);const t=$('total-time');t.replaceChildren(el('strong','',Math.floor(duration/3600)),document.createTextNode(' h '),el('strong','',Math.floor(duration%3600/60)),document.createTextNode(' min'));const current=String(new Date().getFullYear()),years=[...new Set([current,...runs.map(r=>r.date.slice(0,4))])].sort().reverse();$('running-year').replaceChildren(...years.map(y=>{const o=el('option','',y);o.value=y;return o;}));$('running-year').value=current;chart();const rows=$('running-rows');rows.replaceChildren();for(const r of RunningData.sorted(runs)){const tr=el('tr');[r.date.replaceAll('-','/'),r.distance.toFixed(2)+' km',RunningData.time(r.duration),r.incline+'%'].forEach(s=>tr.append(el('td','',s)));rows.append(tr);}$('running-status').textContent=runs.length?'':'No running activities recorded yet.';}
+$('running-year').addEventListener('change',chart);
+async function loadRuns(){runLoaded=true;$('running-status').textContent='Loading…';try{const response=await fetch('data/running.json',{cache:'no-store'});if(!response.ok)throw Error('Load failed');runs=RunningData.validate(await response.json());renderRuns();}catch{$('running-status').textContent='Unable to load running records. Reopen this tab to retry.';runLoaded=false;}}
+const match=location.hash.match(/^#hiking-image-(\d+)$/);if(match&&frames[Number(match[1])-1])show(Number(match[1])-1);else activate(['running','others'].includes(location.hash.slice(1))?location.hash.slice(1):'hiking');
+})();
