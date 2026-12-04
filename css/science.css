@@ -20,3 +20,14 @@
 @media(max-width:760px){:root{--science-header:64px}.primary-header nav{justify-content:center;gap:clamp(12px,3vw,24px);padding:0 12px}.primary-header a:first-child{margin-right:0}.primary-header a{font-size:14px}.science-tabs{gap:clamp(12px,4vw,26px);padding:0 8px}.science-tabs a{font-size:14px}}
 @media(hover:none),(pointer:coarse){.curtain-handle{touch-action:none;z-index:1}.curtain-handle span{opacity:1}.curtain.is-closed .curtain-handle::after{content:"";position:absolute;inset:0 0 auto;height:24px;touch-action:none}}
 @media(prefers-reduced-motion:reduce){:root{--science-motion:0ms}}
+
+/* Explicit height avoids mobile grid-track animation differences. */
+.science-page.is-touch .curtain-inner{display:block;height:var(--science-header);transition:height var(--science-motion) cubic-bezier(.25,.8,.25,1);overflow:hidden}
+.science-page.is-touch .curtain.is-closed .curtain-inner{height:0}
+.science-page.is-touch .curtain-handle{touch-action:none;z-index:2}
+.science-page.is-touch .curtain-handle span{opacity:1}
+.science-page.is-touch .curtain.is-closed .curtain-handle::after{content:"";position:absolute;top:0;left:0;right:0;height:24px;touch-action:none}
+
+/* The entire visible navigation strip accepts downward gestures on touch devices. */
+.science-page.is-touch .science-navigation{touch-action:none}
+.science-page.is-touch .curtain.is-closed .curtain-handle::after{height:6px;pointer-events:none}
