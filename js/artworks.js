@@ -12,7 +12,7 @@ window.artworks = [
   { type: 'photo', title: 'Swiss hands-off farming', date: '2026-05-27', source: [ 'images/arts/photography/Swiss-hands-off-farming.webp', 'images/arts/photography/Swiss-hands-off-farming-2.webp' ] },
   { type: 'photo', title: 'strut and quack', date: '2026-02-15', source: [ 'images/arts/photography/strut.webp', 'images/arts/photography/quack.webp' ] },
   { type: 'photo', title: 'seagull', date: '2025-11-29', source: 'images/arts/photography/seagull.webp' },
-  { type: 'photo', title: 'lakeside promenade', date: '2025-08-03', source: 'images/arts/photography/lakeside-promenade.webp' },
+  { type: 'photo', title: 'lakeside promenade', date: '2025-08-03', source: [ 'images/arts/photography/lakeside-promenade.webp', 'images/arts/photography/lakeside-promenade-2.webp', 'images/arts/photography/lakeside-promenade-3.webp' ] },
   { type: 'photo', title: 'Lake Léman/Genèva', date: '2024-09-01', source: 'images/arts/photography/Lake-Léman-Genèva.webp' },
   { type: 'photo', title: 'donkey grin', date: '2025-04-06', source: 'images/arts/photography/grin.webp' }
   // { type: 'other', title: 'Title', date: '2026-12-03', source: 'images/arts/work.webp', description: 'Optional description' },
