@@ -80,7 +80,7 @@
 .hike-stat strong {font-size:17px;font-weight:500;line-height:1.2;margin:0;}
 .hike-trail {min-width:0;aspect-ratio:4/3;}
 .hike-trail [hidden] {display:none!important;}
-.hike-trail .hike-cover img {object-fit:contain;}
+.hike-trail .hike-cover img {object-fit:cover;object-position:center;}
 .hike-trail .hike-cover {background:transparent;}
 .hike-trail-toggle {align-self:center;border:0;background:none;padding:2px 0;color:#354b56;font:400 13px/1.3 Helvetica,Arial,sans-serif;cursor:pointer;}
 .hike-trail-toggle:hover,.hike-trail-toggle[aria-expanded=true] {color:#b76b43;}
