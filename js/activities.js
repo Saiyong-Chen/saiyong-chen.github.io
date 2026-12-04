@@ -5,4 +5,16 @@ window.activities = [
     //  duration: '4h 10m', maxAltitude: 1950,
     //  source: 'images/sports/hiking/mountain.webp',
     //  liveSource: 'images/sports/hiking/mountain.mp4'},
+    {
+        type: 'hiking',
+        title: '迷路了，我很慌@Im Fang',
+        date: '2026-08-01',
+        location: 'Gastlosen',
+        distance: null,
+        elevationGain: null,
+        duration: '~8 hours',
+        maxAltitude: null,
+        source: 'images/sports/hiking/gastlosen-01.webp',
+        gallery: ['images/sports/hiking/gastlosen-02.webp']
+    },
 ];

@@ -38,3 +38,32 @@
 .running-table td:first-child,.running-table th:first-child{padding-left:0;}
 .running-status{font-size:13px;color:#777;margin:10px 0;}
 @media(max-width:600px){.hike-entry{grid-template-columns:1fr;gap:15px;padding-bottom:22px;margin-bottom:22px;}.hike-entry h2{font-size:20px;}.hike-stat strong{font-size:19px;}.running-totals strong{font-size:26px;}.month-name{font-size:10px;}.monthly-chart{gap:3px;height:150px;}.running-table{font-size:12px;}.running-table td,.running-table th{padding:9px 5px;}}
+
+/* Hiking carousel: one cover, with unobtrusive white pagination dots. */
+.hike-photos{min-width:0;}
+.hike-carousel{position:relative;}
+.hike-carousel .hike-cover{display:block;width:100%;}
+.hike-carousel [hidden]{display:none!important;}
+.hike-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:2px;align-items:center;}
+.hike-dot{display:grid;place-items:center;width:18px;height:20px;padding:0;border:0;background:transparent;cursor:pointer;}
+.hike-dot::after{content:"";display:block;width:6px;height:6px;border:1px solid #fff;border-radius:50%;background:#ffffff65;box-shadow:0 1px 3px #0008;}
+.hike-dot[aria-current=true]::after{background:#fff;}
+.hike-dot:focus-visible{outline:2px solid white;}
+/* Overlay dots are inside the cover, never below it. */
+.hike-carousel{isolation:isolate;overflow:hidden;}
+.hike-carousel .hike-cover{aspect-ratio:4/3;margin:0;}
+.hike-dots{z-index:4;bottom:8px;}
+/* Keep the overlay aligned to the actual displayed image, not the viewport. */
+.hike-view-stage{position:relative;display:grid;place-items:center;max-width:100%;width:max-content;line-height:0;}
+.hike-view-stage .photo-page-image{display:block;margin:0;line-height:0;outline:none;}
+.hike-view-stage .photo-page-image img,.hike-view-stage .photo-view-video{display:block;}
+.hike-view-arrow,.hike-view-counter,.hike-view-stage .photo-live-replay{position:absolute;z-index:5;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1s linear,visibility 0s linear 1s;}
+.hike-view-stage.controls-visible .hike-view-arrow,.hike-view-stage.controls-visible .hike-view-counter,.hike-view-stage.controls-visible .photo-live-replay{opacity:1;visibility:visible;transition:none;}
+.hike-view-stage.controls-visible .hike-view-arrow,.hike-view-stage.controls-visible .photo-live-replay{pointer-events:auto;}
+.hike-view-stage.controls-instant .hike-view-arrow,.hike-view-stage.controls-instant .hike-view-counter,.hike-view-stage.controls-instant .photo-live-replay{transition:none;}
+.hike-view-arrow{top:50%;transform:translateY(-50%);width:44px;height:56px;border:0;padding:7px;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;}
+.hike-view-arrow svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #0009);}
+.hike-view-prev{left:8px;}.hike-view-next{right:8px;}
+.hike-view-counter{top:14px;left:50%;transform:translateX(-50%);background:transparent;color:#fff;font:14px/1.2 Arial,sans-serif;padding:0;text-shadow:0 1px 3px #0009;}
+.hike-view-stage .photo-live-replay{bottom:14px;left:50%;top:auto;right:auto;transform:translateX(-50%);background:transparent;color:#fff;border:0;text-shadow:0 1px 3px #000b;}
+@media(prefers-reduced-motion:reduce){.hike-view-stage .hike-view-arrow,.hike-view-stage .hike-view-counter,.hike-view-stage .photo-live-replay{transition:none;}}
