@@ -41,9 +41,16 @@ const music=document.getElementById('panel-music');works.filter(w=>['audio','vid
 const dialog=el('dialog');dialog.id='art-lightbox';const close=el('button','','×');close.type='button';close.setAttribute('aria-label','Close image');const full=el('img');dialog.append(close,full);document.body.append(dialog);close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 for(const [id,type] of [['other','other']]){const panel=document.getElementById('panel-'+id),entries=works.filter(w=>w.type===type);if(!entries.length){panel.append(el('p','empty-arts','More to come…'));continue;}const gallery=el('div','gallery');entries.forEach(w=>{const item=el('article','art-work'),button=el('button'),img=el('img');button.type='button';button.setAttribute('aria-label',`View ${w.title}`);img.src=w.source;img.alt=w.title;img.loading='lazy';button.append(img);button.addEventListener('click',()=>{full.src=w.source;full.alt=w.title;dialog.showModal();});item.append(button,metadata(w));gallery.append(item);});panel.append(gallery);}
 
-// V6.2 — continuous photographic timeline (newest first).
+// V6.2.3 — photo series and Live Photo playback.
 const photoPanel = document.getElementById('panel-photo');
-const photos = works.filter(w => w.type === 'photo');
+const photos = works.filter(w => w.type === 'photo').sort((a,b)=>b.date.localeCompare(a.date));
+// Keep old `images` records compatible; source may now be a string or array.
+function photoSources(w) {
+  const sources = Array.isArray(w.source) ? w.source :
+    Array.isArray(w.images) && w.images.length ? w.images : [w.source];
+  return sources.map((src,i) => ({src, live: Array.isArray(w.liveSource) ? w.liveSource[i] : i===0 ? w.liveSource : null}))
+    .filter(p => typeof p.src === 'string' && p.src.trim());
+}
 if (!photos.length) photoPanel.append(el('p', 'empty-arts', 'More to come…'));
 else {
   const timeline = el('div', 'photography-timeline');
@@ -55,7 +62,26 @@ else {
   viewButton.type = 'button';
   viewButton.setAttribute('aria-label','Return to Photography');
   const viewImage = el('img');
-  viewButton.append(viewImage); viewer.append(viewButton);
+  const viewVideo = el('video','photo-view-video');
+  viewVideo.playsInline = true; viewVideo.preload = 'none'; viewVideo.hidden = true;
+  const liveReplay = el('button','photo-live-replay','◉ LIVE · Play with sound');
+  liveReplay.type = 'button'; liveReplay.hidden = true;
+  viewButton.append(viewImage,viewVideo); viewer.append(viewButton,liveReplay);
+  let viewRun = 0;
+  function stopViewVideo() {
+    ++viewRun; viewVideo.pause(); viewVideo.hidden=true; viewImage.hidden=false;
+    viewVideo.removeAttribute('src'); viewVideo.load();
+  }
+  function playViewVideo(sound=false) {
+    if (!lastFrame?.live || !viewing) return;
+    stopViewVideo(); const run=viewRun;
+    viewVideo.muted=!sound; viewVideo.src=lastFrame.live;
+    viewVideo.play().then(()=>{
+      if(run===viewRun && viewing && !viewVideo.paused){viewVideo.hidden=false;viewImage.hidden=true;}
+    }).catch(()=>{if(run===viewRun)stopViewVideo();});
+  }
+  viewVideo.addEventListener('ended',stopViewVideo);
+  liveReplay.addEventListener('click',()=>playViewVideo(true));
   document.body.append(viewer);
   const galleryParts = [...document.body.children].filter(node => ['HEADER','MAIN','FOOTER'].includes(node.tagName) && node !== viewer);
   let viewing = false, lastFrame = null, returning = false;
@@ -64,6 +90,7 @@ else {
   function showPhoto(index) {
     const frame = frames[index]; if (!frame) return;
     activate(document.getElementById('tab-photo'));
+    stopPreviews(); stopViewVideo();
     lastFrame = frame; viewing = true; returning = false;
     galleryParts.forEach(node => node.hidden = true);
     viewImage.src = frame.src; viewImage.alt = frame.title;
@@ -71,9 +98,11 @@ else {
     document.body.classList.add('viewing-photo');
     window.scrollTo({top:0,behavior:'instant'});
     viewButton.focus({preventScroll:true});
+    liveReplay.hidden = !frame.live;
+    if(frame.live && !matchMedia('(prefers-reduced-motion: reduce)').matches) playViewVideo();
   }
   function restoreGallery(scrollY) {
-    viewing = false; returning = false; viewer.hidden = true;
+    stopViewVideo(); viewing = false; returning = false; viewer.hidden = true;
     document.body.classList.remove('viewing-photo');
     galleryParts.forEach(node => node.hidden = false);
     activate(document.getElementById('tab-photo'));
@@ -100,7 +129,37 @@ else {
     if(e.state?.photoView && frames[e.state.index]) showPhoto(e.state.index);
     else if(viewing || e.state?.photoGallery) restoreGallery(e.state?.scrollY || 0);
   });
-  // Group photographs by date, with up to three thumbnails per row.
+  // Muted one-shot hover playback. Load motion only on interaction.
+  const previewStops = [];
+  function stopPreviews(){previewStops.forEach(stop=>stop());}
+  tabs.forEach(tab=>tab.addEventListener('click',stopPreviews));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreviews();});
+  function makeTile(w, source, sharedCaption) {
+    const {src,live} = source;
+    const tile=el('figure','photo-tile');
+    const button=el('button','photo-image-button');button.type='button';button.setAttribute('aria-label',`View ${w.title || 'photo'}${live?' (Live Photo)':''}`);
+    const img=el('img');img.src=src;img.alt=w.title || '';img.loading='lazy';img.decoding='async';
+    const index=frames.push({src,live,title:w.title || '',button})-1;
+    button.append(img);tile.append(button);
+    if(live){
+      const video=el('video','photo-live-preview');video.muted=true;video.playsInline=true;video.preload='none';video.hidden=true;
+      const badge=el('span','photo-live-mark','◉ LIVE');badge.setAttribute('aria-hidden','true');button.append(video,badge);
+      let run=0;
+      function stop(){++run;video.pause();video.hidden=true;video.removeAttribute('src');video.load();}
+      previewStops.push(stop);
+      button.addEventListener('pointerenter',e=>{
+        if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+        stopPreviews();const token=run;video.src=live;
+        video.play().then(()=>{if(token===run&&!video.paused)video.hidden=false;}).catch(()=>{if(token===run)stop();});
+      });
+      button.addEventListener('pointerleave',stop);video.addEventListener('ended',stop);
+    }
+    if(!sharedCaption){
+      if(w.title)tile.append(el('figcaption','photo-title',w.title));
+      if(w.location)tile.append(el('p','photo-location',w.location));
+    }
+    button.addEventListener('click',()=>openPhoto(index));return tile;
+  }
   const byDate = new Map();
   for (const w of photos) {
     if (!byDate.has(w.date)) byDate.set(w.date, []);
@@ -112,18 +171,15 @@ else {
     const tick=el('span','photo-tick');tick.setAttribute('aria-hidden','true');
     const content=el('div','photo-content');
     for (const w of entries) {
-      const sources=Array.isArray(w.images)&&w.images.length?w.images:[w.source];
-      for (const src of sources.filter(Boolean)) {
-        const tile=el('figure','photo-tile');
-        const button=el('button','photo-image-button');button.type='button';button.setAttribute('aria-label',`View ${w.title || 'photo'}`);
-        const img=el('img');img.src=src;img.alt=w.title || '';img.loading='lazy';img.decoding='async';
-        const index=frames.push({src,title:w.title || '',button})-1;
-        button.append(img);tile.append(button);
-        if(w.title)tile.append(el('figcaption','photo-title',w.title));
-        if(w.location)tile.append(el('p','photo-location',w.location));
-        content.append(tile);
-        button.addEventListener('click',()=>openPhoto(index));
-      }
+      const sources=photoSources(w);
+      if(sources.length>1){
+        const series=el('section','photo-series'),grid=el('div','photo-series-grid');
+        sources.forEach(source=>grid.append(makeTile(w,source,true)));
+        series.append(grid);
+        if(w.title)series.append(el('p','photo-title',w.title));
+        if(w.location)series.append(el('p','photo-location',w.location));
+        content.append(series);
+      } else if(sources.length) content.append(makeTile(w,sources[0],false));
     }
     item.append(date,tick,content);timeline.append(item);
   }
