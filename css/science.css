@@ -18,5 +18,5 @@
 .science-content{width:min(1120px,100%);margin:auto;padding:clamp(36px,6vw,80px) clamp(22px,5vw,64px) 80px;min-height:calc(100vh - var(--science-strip) - var(--science-edge))}
 .science-section h1{font-size:clamp(28px,4vw,48px);font-weight:600;letter-spacing:-.025em;line-height:1.15;margin:0 0 24px;padding-bottom:20px;border-bottom:1px solid #eee}.science-section h2{font-size:24px;font-weight:500;margin:0 0 16px}.science-section p{font-size:17px;line-height:1.75;color:var(--science-muted);max-width:760px}.research-topics{margin-top:64px;border-left:2px solid var(--science-grey);padding-left:20px}
 @media(max-width:760px){:root{--science-header:64px}.primary-header nav{justify-content:center;gap:clamp(12px,3vw,24px);padding:0 12px}.primary-header a:first-child{margin-right:0}.primary-header a{font-size:14px}.science-tabs{gap:clamp(12px,4vw,26px);padding:0 8px}.science-tabs a{font-size:14px}}
-@media(hover:none),(pointer:coarse){:root{--science-edge:28px}.curtain-handle span{opacity:1}}
+@media(hover:none),(pointer:coarse){.curtain-handle{touch-action:none;z-index:1}.curtain-handle span{opacity:1}.curtain.is-closed .curtain-handle::after{content:"";position:absolute;inset:0 0 auto;height:24px;touch-action:none}}
 @media(prefers-reduced-motion:reduce){:root{--science-motion:0ms}}
