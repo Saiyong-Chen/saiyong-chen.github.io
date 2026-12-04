@@ -4,6 +4,7 @@
     "date": "2023-12-09",
     "distance": 3,
     "duration": 855,
-    "incline": 12.7
+    "incline": 12.7,
+    "elevationGain": 12.7
   }
 ]
