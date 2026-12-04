@@ -9,10 +9,10 @@ window.activities = [
         type: 'hiking',
         title: '迷路了，我很慌@Im Fang',
         date: '2026-08-01',
-        location: 'Gastlosen',
+        location: 'Gastlosen, Swiss Alps, Switzerland',
         distance: null,
         elevationGain: null,
-        duration: '~8 hours',
+        duration: '8h 30m',
         maxAltitude: null,
         source: 'images/sports/hiking/gastlosen-01.webp',
         gallery: ['images/sports/hiking/gastlosen-02.webp']
