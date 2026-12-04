@@ -37,3 +37,27 @@
 /* V7.1.3: identical main navigation on all secondary pages. */
 .bio-header { --bio-header-height:72px; flex-shrink:0; }
 @media(max-width:760px) { .bio-header { --bio-header-height:64px; } }
+
+/* V7.1.5 revised: move Home only, preserve the original right group.
+   The original header padding, gap, fonts, height and mobile layout stay intact. */
+@media (min-width:761px) {
+ .bio-header nav { width:100%; }
+ .bio-header nav > a[href="index.html"] { margin-right:auto; }
+}
+/* Arts-only icons, matching Sports Navigation V3. */
+.arts-page:not(.sports-page) .arts-tabs button {
+ display:flex; flex-direction:column; align-items:center; gap:12px; padding-top:8px;
+}
+.arts-page:not(.sports-page) .arts-tabs button::before {
+ content:""; display:block; width:22px; height:22px; flex:none;
+ background-color:#354b56;
+ -webkit-mask:var(--category-icon) center / contain no-repeat;
+ mask:var(--category-icon) center / contain no-repeat;
+}
+.arts-page:not(.sports-page) .arts-tabs button:hover::before,
+.arts-page:not(.sports-page) .arts-tabs button[aria-selected="true"]::before {
+ background-color:#b76b43;
+}
+.arts-page:not(.sports-page) #tab-music { --category-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2018V5l12-2v13%22%2F%3E%3Cellipse%20cx%3D%226%22%20cy%3D%2218%22%20rx%3D%223%22%20ry%3D%222%22%2F%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%2216%22%20rx%3D%223%22%20ry%3D%222%22%2F%3E%3C%2Fsvg%3E"); }
+.arts-page:not(.sports-page) #tab-photo { --category-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%206h4l2-3h4l2%203h4a2%202%200%200%201%202%202v11a2%202%200%200%201-2%202H4a2%202%200%200%201-2-2V8a2%202%200%200%201%202-2Z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213%22%20r%3D%224%22%2F%3E%3C%2Fsvg%3E"); }
+.arts-page:not(.sports-page) #tab-other { --category-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203a9%209%200%201%200%200%2018h1.5a1.5%201.5%200%200%200%201-2.6%201.5%201.5%200%200%201%201-2.6H18a3%203%200%200%200%203-3C21%207.4%2017%203%2012%203Z%22%2F%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%2210%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%226.7%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%227.5%22%20r%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2214.5%22%20r%3D%22.8%22%2F%3E%3C%2Fsvg%3E"); }
