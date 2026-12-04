@@ -7,14 +7,16 @@ window.activities = [
     //  liveSource: 'images/sports/hiking/mountain.mp4'},
     {
         type: 'hiking',
-        title: '迷路了，我很慌@Im Fang',
+        title: 'We got lost in Im Fang',
         date: '2026-08-01',
         location: 'Gastlosen, Swiss Alps, Switzerland',
-        distance: null,
-        elevationGain: null,
+        distance: 10.5,
+        distanceEstimated: true,
+        elevationGain: 677,
         duration: '8h 30m',
-        maxAltitude: null,
+        maxAltitude: 1932,
         source: 'images/sports/hiking/gastlosen-01.webp',
-        gallery: ['images/sports/hiking/gastlosen-02.webp']
+        gallery: ['images/sports/hiking/gastlosen-02.webp'],
+        trail: 'images/sports/hiking/gastlosen-trail.webp'
     },
 ];
