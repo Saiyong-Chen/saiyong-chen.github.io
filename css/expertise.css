@@ -1,33 +1,23 @@
-/* V8.2 — Expertise only; all vector artwork is stored as standalone SVG. */
-#expertise h1,.expertise-detail h1{font-size:28px;font-weight:400;letter-spacing:0;border-bottom-color:#657780}
-#expertise .intro,.expertise-detail .intro{font-size:16px;margin:0 0 28px}
-#expertise .expertise-subheading,.expertise-detail .expertise-subheading{font-size:23px;font-weight:400;margin:42px 0 22px;padding-bottom:13px;border-bottom:1px solid #657780}
-.expertise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px;row-gap:42px}
-.expertise-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.expertise-thumb{display:block;width:100%;overflow:hidden;background:#080a0c}
+/* V8.2.6 — Expertise: horizontal skills list and empty experimental galleries. */
+#expertise h1,.expertise-detail h1{font-size:var(--font-page-title);font-weight:var(--weight-normal);letter-spacing:0;border-bottom:1px solid #85959d;margin-bottom:0}
+.expertise-list{width:100%}
+.expertise-row{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:32px;align-items:center;padding:28px 0;border-bottom:1px dashed #657780}
+.expertise-row:last-child{border-bottom:0}
+.expertise-visual{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px}
+.expertise-thumb{display:block;width:100%;background:transparent;overflow:hidden}
 .expertise-thumb img{display:block;width:100%;height:auto;aspect-ratio:56/25;transition:opacity .2s}
 .expertise-thumb:hover img{opacity:.8}
-.expertise-number{color:#85959d;font-size:13px;margin-top:3px}
-#expertise .expertise-card h2{font-size:21px;line-height:1.3;font-weight:500;width:100%;border-bottom:1px solid #354b56;padding-bottom:12px;margin:0}
-#expertise .expertise-card p{font-size:15px;line-height:1.65;margin:0 0 4px}
-.expertise-link{color:#9bb9ed;text-decoration:none;font-size:14px;line-height:1.5}
-.expertise-card .expertise-link{margin-top:auto}.expertise-link:hover{text-decoration:underline;color:#fff}
+.expertise-description{min-width:0;background:transparent;padding:0}
+#expertise .expertise-description h2{font-size:var(--font-module-title);font-weight:var(--weight-medium);line-height:1.35;margin:0 0 6px;color:var(--science-text)}
+#expertise .expertise-description p{font-size:var(--font-body);line-height:var(--line-height-body);margin:0 0 6px;color:var(--science-muted)}
+.expertise-skills{padding-left:1.2em;margin:0;font-size:var(--font-body);line-height:var(--line-height-body);color:var(--science-muted);overflow-wrap:anywhere}
+.expertise-skills li+li{margin-top:3px}
+.expertise-link{display:inline-block;color:#9bb9ed;text-decoration:none;font-size:var(--font-link);line-height:1.5}
+.expertise-link:hover{text-decoration:underline;color:#fff}
 .expertise-link:focus-visible,.expertise-thumb:focus-visible{outline:1px solid #9bb9ed;outline-offset:4px}
-#expertise .expertise-note,.expertise-detail .expertise-note{font-size:13px;color:#85959d;margin-top:24px}
-.expertise-software{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin:0}
-.expertise-software div{border-bottom:1px solid #26343b;padding-bottom:14px}.expertise-software dt{font-size:16px;color:#f5f5f5;margin-bottom:6px}.expertise-software dd{margin:0;font-size:14px;color:#bfc7cc;line-height:1.6}
-.expertise-future{list-style:none;padding:0;margin:0}.expertise-future li{position:relative;padding:0 0 16px 16px;margin:0 0 16px;border-bottom:1px solid #26343b}.expertise-future li::before{content:'';position:absolute;left:0;top:9px;width:5px;height:5px;background:#85959d;border-radius:50%}.expertise-future h3{font-size:17px;font-weight:500;margin:0 0 5px}#expertise .expertise-future p{font-size:15px;color:#bfc7cc;margin:0}
-.back-link{display:inline-block;margin-bottom:24px}.detail-schematic{margin:24px 0;max-width:560px}.detail-schematic img,.expertise-detail figure img{display:block;max-width:100%;height:auto}.expertise-detail figcaption{color:#85959d;font-size:13px;margin-top:10px;line-height:1.5}.detail-skills{padding-left:20px;color:#bfc7cc;font-size:16px;line-height:1.9}
-@media(max-width:700px){.expertise-grid,.expertise-software{grid-template-columns:1fr;gap:28px}#expertise .expertise-card h2{font-size:20px}#expertise .expertise-subheading,.expertise-detail .expertise-subheading{font-size:21px}}
+#expertise .expertise-note{font-size:var(--font-caption);color:#85959d;margin:8px 0 0}
+.back-link{margin-bottom:20px}
+.experimental-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.experimental-gallery figure{margin:0;min-width:0}.experimental-gallery img{display:block;width:100%;height:auto}.experimental-gallery figcaption{font-size:var(--font-caption);color:var(--science-muted);margin-top:8px}
+@media(max-width:760px){.expertise-row{grid-template-columns:1fr;gap:14px;padding:24px 0}.expertise-description{padding:0}.experimental-gallery{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.expertise-thumb img{transition:none}}
-
-/* Shared Science typography tokens; preserve existing artwork and grid. */
-#expertise h1,.expertise-detail h1{font-size:var(--font-page-title);font-weight:var(--weight-normal)}
-#expertise .intro,.expertise-detail .intro{font-size:var(--font-body);line-height:var(--line-height-body)}
-#expertise .expertise-subheading,.expertise-detail .expertise-subheading{font-size:var(--font-section-title);font-weight:var(--weight-medium)}
-#expertise .expertise-card h2{font-size:var(--font-module-title);font-weight:var(--weight-medium)}
-#expertise .expertise-card p,#expertise .expertise-future p,.detail-skills,.expertise-software dd{font-size:var(--font-body);line-height:var(--line-height-body)}
-.expertise-software dt,.expertise-future h3{font-size:var(--font-subheading);font-weight:var(--weight-medium)}
-.expertise-link{font-size:var(--font-link)}
-.expertise-number{font-size:var(--font-aux)}
-#expertise .expertise-note,.expertise-detail .expertise-note,.expertise-detail figcaption{font-size:var(--font-caption)}
