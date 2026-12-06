@@ -8,7 +8,7 @@
  document.body.classList.toggle('is-touch',mobile);
  let timer;
  function setOpen(open){clearTimeout(timer);curtain.classList.toggle('is-closed',!open);handle.setAttribute('aria-expanded',String(open));panel.inert=!open;}
- function scheduleClose(){clearTimeout(timer);timer=setTimeout(()=>{if(!curtain.matches(':hover')&&!curtain.contains(document.activeElement))setOpen(false);},2000);}
+ function scheduleClose(){clearTimeout(timer);timer=setTimeout(()=>{if(!curtain.matches(':hover')&&!curtain.contains(document.activeElement))setOpen(false);},800);}
  curtain.addEventListener('pointerenter',e=>{if(desktop.matches&&e.pointerType!=='touch')setOpen(true);});
  curtain.addEventListener('pointerleave',e=>{if(desktop.matches&&e.pointerType!=='touch')scheduleClose();});
  let mobileTouch=false, start=null, suppressClickUntil=0;
