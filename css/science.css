@@ -44,3 +44,19 @@
 #publication .publication-citation:focus-visible{outline:1px solid #85959d;outline-offset:5px}
 #publication .publication-contribution{color:#ec4899;font-size:13px;line-height:1.5;margin-top:6px}
 @media(max-width:760px){#publication h1{font-size:26px}#publication .publication-year-group{padding-bottom:24px;margin-bottom:22px}}
+
+/* V8.2.1 — shared typography for Science and its detail pages. */
+:root{--font-primary:"Helvetica Neue",Helvetica,Arial,sans-serif;--font-nav:20px;--font-subnav:16px;--font-page-title:26px;--font-section-title:20px;--font-module-title:18px;--font-subheading:17px;--font-body:14px;--font-link:13px;--font-caption:12px;--font-aux:11px;--weight-normal:400;--weight-medium:500;--weight-semibold:600;--line-height-body:1.7}
+body.science-page{font-family:var(--font-primary);font-size:var(--font-body);line-height:var(--line-height-body)}
+.primary-header a{font-size:var(--font-nav);font-weight:var(--weight-normal)}
+.science-tabs a{font-size:var(--font-subnav);font-weight:var(--weight-normal)}
+.science-tabs a[aria-current=page]{font-weight:var(--weight-medium)}
+.science-section h1,#publication h1{font-size:var(--font-page-title);font-weight:var(--weight-normal);letter-spacing:0}
+.science-section h2{font-size:var(--font-section-title);font-weight:var(--weight-medium)}
+.science-section h3{font-size:var(--font-subheading);font-weight:var(--weight-medium)}
+.science-section p{font-size:var(--font-body);line-height:var(--line-height-body)}
+#publication .publication-year{font-size:var(--font-section-title)}
+#publication .publication-citation{font-size:var(--font-body);line-height:1.8}
+#publication .publication-contribution{font-size:var(--font-caption)}
+@media(max-width:760px){:root{--font-nav:16px;--font-subnav:14px;--font-page-title:22px;--font-section-title:18px;--font-module-title:16px;--font-subheading:16px}}
+@media(max-width:360px){.primary-header nav{gap:8px;padding-inline:8px}.science-tabs{gap:10px;padding-inline:6px}.science-tabs a{letter-spacing:0}}

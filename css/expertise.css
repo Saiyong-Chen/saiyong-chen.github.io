@@ -20,3 +20,14 @@
 .back-link{display:inline-block;margin-bottom:24px}.detail-schematic{margin:24px 0;max-width:560px}.detail-schematic img,.expertise-detail figure img{display:block;max-width:100%;height:auto}.expertise-detail figcaption{color:#85959d;font-size:13px;margin-top:10px;line-height:1.5}.detail-skills{padding-left:20px;color:#bfc7cc;font-size:16px;line-height:1.9}
 @media(max-width:700px){.expertise-grid,.expertise-software{grid-template-columns:1fr;gap:28px}#expertise .expertise-card h2{font-size:20px}#expertise .expertise-subheading,.expertise-detail .expertise-subheading{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.expertise-thumb img{transition:none}}
+
+/* Shared Science typography tokens; preserve existing artwork and grid. */
+#expertise h1,.expertise-detail h1{font-size:var(--font-page-title);font-weight:var(--weight-normal)}
+#expertise .intro,.expertise-detail .intro{font-size:var(--font-body);line-height:var(--line-height-body)}
+#expertise .expertise-subheading,.expertise-detail .expertise-subheading{font-size:var(--font-section-title);font-weight:var(--weight-medium)}
+#expertise .expertise-card h2{font-size:var(--font-module-title);font-weight:var(--weight-medium)}
+#expertise .expertise-card p,#expertise .expertise-future p,.detail-skills,.expertise-software dd{font-size:var(--font-body);line-height:var(--line-height-body)}
+.expertise-software dt,.expertise-future h3{font-size:var(--font-subheading);font-weight:var(--weight-medium)}
+.expertise-link{font-size:var(--font-link)}
+.expertise-number{font-size:var(--font-aux)}
+#expertise .expertise-note,.expertise-detail .expertise-note,.expertise-detail figcaption{font-size:var(--font-caption)}

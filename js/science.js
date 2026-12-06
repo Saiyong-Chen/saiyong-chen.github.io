@@ -8,7 +8,7 @@
  document.body.classList.toggle('is-touch',mobile);
  let timer;
  function setOpen(open){clearTimeout(timer);curtain.classList.toggle('is-closed',!open);handle.setAttribute('aria-expanded',String(open));panel.inert=!open;}
- function scheduleClose(){clearTimeout(timer);timer=setTimeout(()=>{if(!curtain.matches(':hover')&&!curtain.contains(document.activeElement))setOpen(false);},200);}
+ function scheduleClose(){clearTimeout(timer);timer=setTimeout(()=>{if(!curtain.matches(':hover')&&!curtain.contains(document.activeElement))setOpen(false);},2000);}
  curtain.addEventListener('pointerenter',e=>{if(desktop.matches&&e.pointerType!=='touch')setOpen(true);});
  curtain.addEventListener('pointerleave',e=>{if(desktop.matches&&e.pointerType!=='touch')scheduleClose();});
  let mobileTouch=false, start=null, suppressClickUntil=0;
@@ -39,6 +39,8 @@
  // Show navigation initially for orientation, then retract when not in use.
  if(desktop.matches)timer=setTimeout(()=>{if(!curtain.matches(':hover')&&!curtain.contains(document.activeElement))setOpen(false);},2000);
  else mobileClose(2000);
+ // Detail pages use ordinary links back to the Science section.
+ if (!document.querySelector('#research.science-section')) return;
  const tabs=[...document.querySelectorAll('.science-tabs a')];
  const sections=[...document.querySelectorAll('.science-section')];
  function select(){let id=location.hash.slice(1);if(!sections.some(s=>s.id===id))id='research';sections.forEach(s=>s.hidden=s.id!==id);tabs.forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
