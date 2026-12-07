@@ -1,8 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bio | Saiyong Chen</title><link rel="stylesheet" href="css/style.css?v=4.1.2"><link rel="stylesheet" href="css/bio.css?v=7.1.3"><script src="js/bio.js?v=5.0" defer></script><link rel="stylesheet" href="css/main-navigation.css?v=8.2.3"><link rel="stylesheet" href="css/site-footer.css?v=8.2.10"><script defer src="js/site-footer.js?v=8.2.10"></script></head>
+<title>Bio | Saiyong Chen</title><link rel="stylesheet" href="css/style.css?v=4.1.2"><link rel="stylesheet" href="css/bio.css?v=7.1.3"><script src="js/bio.js?v=5.0" defer></script><link rel="stylesheet" href="css/main-navigation.css?v=8.2.3"><link rel="stylesheet" href="css/site-footer.css?v=8.2.10"><script defer src="js/site-footer.js?v=8.2.10"></script><link rel="stylesheet" href="css/bio-curtain-v8.2.11.css"><script defer src="js/science.js?v=8.2.3"></script></head>
 <body class="bio-page">
-<header class="bio-header"><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="bio.html" aria-current="page">Bio</a><a href="science.html">Science</a><a href="arts.html">Arts</a><a href="sports.html">Sports</a></nav></header>
+<div class="science-navigation bio-navigation">
+  <div class="curtain" id="curtain">
+    <div class="curtain-inner" id="primary-panel">
+      <header class="primary-header"><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="bio.html" aria-current="page">Bio</a><a href="science.html">Science</a><a href="arts.html">Arts</a><a href="sports.html">Sports</a></nav></header>
+    </div>
+    <button class="curtain-handle" type="button" aria-label="Toggle main navigation" aria-controls="primary-panel" aria-expanded="true"><span></span></button>
+  </div>
+</div>
 <main><section class="bio-hero" aria-labelledby="bio-name">
     <div class="bio-backgrounds" aria-hidden="true">
       <img class="bio-slide is-active" src="images/bio/01_Bio-background_Lab-Immuno.webp" alt="" decoding="async" fetchpriority="high">
