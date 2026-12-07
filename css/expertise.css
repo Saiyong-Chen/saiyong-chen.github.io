@@ -1,23 +1,25 @@
-/* V8.2.6 — Expertise: horizontal skills list and empty experimental galleries. */
+/* V8.2.7 — Expertise: horizontal skills list and empty experimental galleries. */
 #expertise h1,.expertise-detail h1{font-size:var(--font-page-title);font-weight:var(--weight-normal);letter-spacing:0;border-bottom:1px solid #85959d;margin-bottom:0}
 .expertise-list{width:100%}
 .expertise-row{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:32px;align-items:center;padding:28px 0;border-bottom:1px dashed #657780}
 .expertise-row:last-child{border-bottom:0}
-.expertise-visual{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px}
-.expertise-thumb{display:block;width:100%;background:transparent;overflow:hidden}
-.expertise-thumb img{display:block;width:100%;height:auto;aspect-ratio:56/25;transition:opacity .2s}
-.expertise-thumb:hover img{opacity:.8}
+.expertise-visual{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+.expertise-thumb{display:block;width:100%;background:transparent;position:relative;cursor:pointer;overflow:hidden}
+.expertise-thumb img{display:block;width:100%;height:auto;aspect-ratio:56/25;transition:transform .25s ease,filter .25s ease}
+/* The gallery icon is positioned over the image, not in the grid flow. */
+.expertise-gallery-icon{position:absolute;right:0;bottom:0;width:17px;height:17px;color:#85959d;opacity:.7;pointer-events:none;transition:color .2s ease,opacity .2s ease}
+@media(hover:hover) and (pointer:fine){.expertise-thumb:hover img{transform:scale(1.035);filter:brightness(1.35)}.expertise-thumb:hover .expertise-gallery-icon{color:#9bb9ed;opacity:1}}
+.expertise-thumb:focus-visible .expertise-gallery-icon{color:#9bb9ed;opacity:1}
+@media(hover:none){.expertise-gallery-icon{opacity:1}}
 .expertise-description{min-width:0;background:transparent;padding:0}
 #expertise .expertise-description h2{font-size:var(--font-module-title);font-weight:var(--weight-medium);line-height:1.35;margin:0 0 6px;color:var(--science-text)}
 #expertise .expertise-description p{font-size:var(--font-body);line-height:var(--line-height-body);margin:0 0 6px;color:var(--science-muted)}
 .expertise-skills{padding-left:1.2em;margin:0;font-size:var(--font-body);line-height:var(--line-height-body);color:var(--science-muted);overflow-wrap:anywhere}
 .expertise-skills li+li{margin-top:3px}
-.expertise-link{display:inline-block;color:#9bb9ed;text-decoration:none;font-size:var(--font-link);line-height:1.5}
-.expertise-link:hover{text-decoration:underline;color:#fff}
-.expertise-link:focus-visible,.expertise-thumb:focus-visible{outline:1px solid #9bb9ed;outline-offset:4px}
+.expertise-thumb:focus-visible{outline:1px solid #9bb9ed;outline-offset:4px}
 #expertise .expertise-note{font-size:var(--font-caption);color:#85959d;margin:8px 0 0}
 .back-link{margin-bottom:20px}
 .experimental-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
 .experimental-gallery figure{margin:0;min-width:0}.experimental-gallery img{display:block;width:100%;height:auto}.experimental-gallery figcaption{font-size:var(--font-caption);color:var(--science-muted);margin-top:8px}
 @media(max-width:760px){.expertise-row{grid-template-columns:1fr;gap:14px;padding:24px 0}.expertise-description{padding:0}.experimental-gallery{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.expertise-thumb img{transition:none}}
+@media(prefers-reduced-motion:reduce){.expertise-thumb img,.expertise-gallery-icon{transition:none}.expertise-thumb:hover img{transform:none}}
