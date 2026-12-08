@@ -24,3 +24,7 @@
 .experimental-gallery figure{margin:0;min-width:0}.experimental-gallery img{display:block;width:100%;height:auto}.experimental-gallery figcaption{font-size:var(--font-caption);color:var(--science-muted);margin-top:8px}
 @media(max-width:760px){.expertise-row{grid-template-columns:1fr;gap:14px;padding:12px 0 32px}.expertise-description{padding:0}.experimental-gallery{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.expertise-thumb img,.expertise-gallery-icon{transition:none}.expertise-thumb:hover img{transform:none}}
+
+/* V8.3.3 — Use existing module spacing instead of dividers. */
+#expertise .expertise-row { border-bottom:0; }
+#expertise .expertise-row::after { content:none; background:none; }

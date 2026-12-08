@@ -36,3 +36,14 @@
 :is(.research-topic,.research-detail)[style*="--topic-color:#ec4899"]{--research-accent:#50bfa0}
 :is(.research-topic,.research-detail)[style*="--topic-color:#85959d"]{--research-accent:#ec4899}
 :is(.research-topic,.research-detail)[style*="--topic-color:#7799ef"]{--research-accent:#7799ef}
+
+/* V8.3.3 — Minimalist Science tabs; keep semantic headings for assistive technology. */
+.science-content > :is(#research,#publication,#expertise,#blog) > h1 {
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); clip-path:inset(50%);
+  white-space:nowrap; border:0;
+}
+#research .research-topic::after { content:none; background:none; }
+#research .research-topic { border:0; }
+#research .research-intro { padding-top:12px; }
+@media(max-width:760px) { #research .research-intro { padding-top:8px; } }
