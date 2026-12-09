@@ -1,0 +1,44 @@
+/* V8.3.30: isolated Bio language selector and Chinese typography. */
+.bio-short-page .bio-language-switch {
+  position: absolute;
+  top: 24px;
+  right: 6.5vw;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(191,199,204,.35);
+  border-radius: 5px;
+  background: rgba(16,24,30,.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.bio-short-page .bio-language-switch button {
+  appearance: none;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #BFC7CC;
+  padding: 6px 12px;
+  min-height: 32px;
+  font: 14px/1.4 Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  cursor: pointer;
+}
+.bio-short-page .bio-language-switch button[aria-pressed="true"] {
+  background: #354B56;
+  color: #F5F5F5;
+}
+.bio-short-page .bio-language-switch button:hover { color: #fff; }
+.bio-short-page .bio-language-switch button:focus-visible { outline: 1px solid #BFC7CC; outline-offset: 1px; }
+.bio-short-page.bio-language-zh .bio-copy,
+.bio-short-page.bio-language-zh #full-bio-dialog {
+  font-family: Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+.bio-short-page.bio-language-zh .bio-copy h1.bio-eyebrow { letter-spacing: 0; }
+.bio-short-page.bio-language-zh .bio-description,
+.bio-short-page.bio-language-zh #full-bio-dialog .full-bio-text { hyphens: none; word-break: normal; line-break: strict; }
+@media (max-width:760px) {
+  .bio-short-page .bio-language-switch { top: 34px; right: 16px; }
+  .bio-short-page .bio-language-switch button { min-height: 36px; padding: 6px 10px; }
+}
