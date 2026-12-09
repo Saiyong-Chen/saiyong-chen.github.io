@@ -1,1 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Qualitative acute and retention comparison" font-family="Helvetica,Arial,sans-serif"><title>Qualitative acute and retention comparison</title><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#85959D"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#50BFA0"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#EF856E"/></marker><marker id="bar" viewBox="0 0 10 12" refX="8" refY="6" markerWidth="6" markerHeight="7" orient="auto"><path d="M8 0V12" stroke="#50BFA0" stroke-width="2"/></marker><marker id="rbar" viewBox="0 0 10 12" refX="8" refY="6" markerWidth="6" markerHeight="7" orient="auto"><path d="M8 0V12" stroke="#EF856E" stroke-width="2"/></marker></defs><text x="320" y="26" fill="#F5F5F5" font-size="18" font-weight="500" text-anchor="middle">Immediate buffering ≠ retention</text><text x="390" y="69" fill="#BFC7CC" font-size="15" font-weight="400" text-anchor="middle">Day 2 · Acute</text><text x="548" y="69" fill="#BFC7CC" font-size="15" font-weight="400" text-anchor="middle">Day 3 · Alone</text><path d="M16 137 L624 137" stroke="#354B56" stroke-width="1" fill="none" stroke-linecap="round"/><text x="22" y="107" fill="#BFC7CC" font-size="16" font-weight="400" text-anchor="start">Social companion</text><text x="390" y="100" fill="#50BFA0" font-size="28" font-weight="500" text-anchor="middle">↓</text><text x="390" y="123" fill="#50BFA0" font-size="13" font-weight="400" text-anchor="middle">Reduced fear</text><text x="548" y="100" fill="#50BFA0" font-size="28" font-weight="500" text-anchor="middle">↓</text><text x="548" y="123" fill="#50BFA0" font-size="13" font-weight="400" text-anchor="middle">Reduced fear</text><path d="M16 207 L624 207" stroke="#354B56" stroke-width="1" fill="none" stroke-linecap="round"/><text x="22" y="177" fill="#BFC7CC" font-size="16" font-weight="400" text-anchor="start">CeA OTR agonist alone</text><text x="390" y="170" fill="#50BFA0" font-size="28" font-weight="500" text-anchor="middle">↓</text><text x="390" y="193" fill="#50BFA0" font-size="13" font-weight="400" text-anchor="middle">Reduced fear</text><text x="548" y="170" fill="#85959D" font-size="28" font-weight="500" text-anchor="middle">—</text><text x="548" y="193" fill="#85959D" font-size="13" font-weight="400" text-anchor="middle">No buffering</text><path d="M16 277 L624 277" stroke="#354B56" stroke-width="1" fill="none" stroke-linecap="round"/><text x="22" y="247" fill="#BFC7CC" font-size="16" font-weight="400" text-anchor="start">SBF + CeA OTR blockade</text><text x="390" y="240" fill="#85959D" font-size="28" font-weight="500" text-anchor="middle">—</text><text x="390" y="263" fill="#85959D" font-size="13" font-weight="400" text-anchor="middle">No buffering</text><text x="548" y="240" fill="#85959D" font-size="28" font-weight="500" text-anchor="middle">—</text><text x="548" y="263" fill="#85959D" font-size="13" font-weight="400" text-anchor="middle">No buffering</text><text x="320" y="326" fill="#85959D" font-size="13" font-weight="400" text-anchor="middle">Qualitative comparison of published observations · [2]</text></svg>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 28.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 640 340" style="enable-background:new 0 0 640 340;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#F5F5F5;}
+	.st1{font-family:'Helvetica';}
+	.st2{font-size:18px;}
+	.st3{fill:#BFC7CC;}
+	.st4{font-size:15px;}
+	.st5{fill:none;stroke:#354B56;stroke-linecap:round;}
+	.st6{font-size:16px;}
+	.st7{font-family:'KozGoPr6N-Regular-83pv-RKSJ-H';}
+	.st8{fill:#50BFA0;}
+	.st9{font-size:13px;}
+	.st10{fill:#85959D;}
+	.st11{font-size:28px;}
+	.st12{fill:none;stroke:#50BFA0;stroke-width:2;stroke-miterlimit:10;}
+</style>
+<text transform="matrix(1 0 0 1 195.6523 26)" class="st0 st1 st2">Immediate buffering ≠ retention</text>
+<text transform="matrix(1 0 0 1 345.3882 81.0007)" class="st3 st1 st4">Day 2 · Acute</text>
+<text transform="matrix(1 0 0 1 503.3845 81.0007)" class="st3 st1 st4">Day 3 · Alone</text>
+<path class="st5" d="M16,149h608"/>
+<text transform="matrix(1 0 0 1 22 119.0007)" class="st3 st1 st6">Social companion </text>
+<text transform="matrix(0.583 0 0 0.583 152.7422 113.0066)" class="st3 st7 st2">①</text>
+<text transform="matrix(1 0 0 1 350.9746 135.0007)" class="st8 st1 st9">Reduced fear</text>
+<text transform="matrix(1 0 0 1 508.9746 135.0007)" class="st8 st1 st9">Reduced fear</text>
+<path class="st5" d="M16,219h608"/>
+<text transform="matrix(1 0 0 1 22 189.0007)" class="st3 st1 st6">CeA OTR agonist alone </text>
+<text transform="matrix(0.583 0 0 0.583 195.4219 183.0066)" class="st3 st7 st2">②</text>
+<text transform="matrix(1 0 0 1 350.9746 205.0007)" class="st8 st1 st9">Reduced fear</text>
+<text transform="matrix(1 0 0 1 534 182.0007)" class="st10 st1 st11">—</text>
+<text transform="matrix(1 0 0 1 512.7039 205.0007)" class="st10 st1 st9">No buffering</text>
+<path class="st5" d="M16,289h608"/>
+<text transform="matrix(1 0 0 1 22 259.0007)" class="st3 st1 st6">SBF + CeA OTR blockade </text>
+<text transform="matrix(0.583 0 0 0.583 213.6328 253.0066)" class="st3 st7 st2">③</text>
+<text transform="matrix(1 0 0 1 376 252.0007)" class="st10 st1 st11">—</text>
+<text transform="matrix(1 0 0 1 354.7039 275.0007)" class="st10 st1 st9">No buffering</text>
+<text transform="matrix(1 0 0 1 534 252.0007)" class="st10 st1 st11">—</text>
+<text transform="matrix(1 0 0 1 512.7039 275.0007)" class="st10 st1 st9">No buffering</text>
+<text transform="matrix(1 0 0 1 192.698 327.0001)" class="st10 st1 st9">Qualitative summary of published findings </text>
+<text transform="matrix(0.583 0 0 0.583 436.9304 321.6719)" class="st10 st1 st6">[2]</text>
+<g>
+	<g>
+		<line class="st12" x1="546.1" y1="93" x2="546.1" y2="112.4"/>
+		<g>
+			<polygon class="st8" points="537.9,105.8 539.4,104.4 546.1,111.6 552.8,104.4 554.3,105.8 546.1,114.6 			"/>
+		</g>
+	</g>
+</g>
+<g>
+	<g>
+		<line class="st12" x1="388.1" y1="93" x2="388.1" y2="112.4"/>
+		<g>
+			<polygon class="st8" points="379.9,105.8 381.4,104.4 388.1,111.6 394.8,104.4 396.3,105.8 388.1,114.6 			"/>
+		</g>
+	</g>
+</g>
+<g>
+	<g>
+		<line class="st12" x1="388.1" y1="163" x2="388.1" y2="182.4"/>
+		<g>
+			<polygon class="st8" points="379.9,175.8 381.4,174.4 388.1,181.6 394.8,174.4 396.3,175.8 388.1,184.6 			"/>
+		</g>
+	</g>
+</g>
+</svg>
