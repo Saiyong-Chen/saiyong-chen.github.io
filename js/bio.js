@@ -1,5 +1,5 @@
-// Bio V5.0: HTML image order determines playback order.
-const HOLD_MS = 10000;
+// Bio V8.3.12: HTML image order determines playback order.
+const HOLD_MS = 8000;
 const FADE_MS = 1500;
 const slides = [...document.querySelectorAll('.bio-slide')];
 const toggle = document.querySelector('.bio-motion');
