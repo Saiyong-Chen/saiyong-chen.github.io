@@ -1,0 +1,18 @@
+/* Scoped to SBF scientific detail; does not modify Research cards or tooltip radius. */
+.sbf-detail .sbf-scientific .research-view-grid {gap:48px;}
+.sbf-detail .sbf-scientific .research-view-row {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;}
+.sbf-detail .sbf-scientific .research-view-copy h3,.sbf-detail .sbf-references h3 {font-size:18px;font-weight:500;line-height:1.4;margin:0 0 16px;color:#f5f5f5;}
+.sbf-detail .sbf-scientific .research-view-copy p {font-size:16px;line-height:24.5px;color:#bfc7cc;text-align:justify;text-align-last:left;hyphens:auto;margin:0 0 10px;}
+.sbf-detail .sbf-scientific .research-view-copy p:last-child {margin-bottom:0;}
+.sbf-detail .sbf-scientific .research-view-figure {display:block;margin:0;min-height:0;}
+.sbf-detail .sbf-scientific .research-view-figure img {width:100%;height:auto;display:block;}
+.sbf-detail .sbf-scientific figcaption {text-align:left;font-size:13px;line-height:1.5;color:#85959d;margin:12px 0 0;}
+.sbf-detail .sbf-scientific figcaption strong {font-weight:500;color:#bfc7cc;}
+.sbf-detail .sbf-cites {font-size:11px;line-height:0;vertical-align:super;white-space:nowrap;}
+.sbf-detail .sbf-cites a,.sbf-detail .sbf-references a {color:#50bfa0;text-decoration:none;}
+.sbf-detail .sbf-cites a:hover,.sbf-detail .sbf-references a:hover {text-decoration:underline;}
+.sbf-detail .sbf-references {margin-top:48px;border-top:1px solid #354b56;padding-top:24px;}
+.sbf-detail .sbf-references ol {padding-left:24px;margin:0;color:#bfc7cc;font-size:14px;line-height:1.65;}
+.sbf-detail .sbf-references li {padding-left:4px;margin-bottom:10px;scroll-margin-top:110px;}
+.sbf-detail .sbf-references li:target {color:#f5f5f5;}
+@media(max-width:760px){.sbf-detail .sbf-scientific .research-view-row {grid-template-columns:1fr;gap:16px;}.sbf-detail .sbf-scientific .research-view-grid {gap:36px;}.sbf-detail .sbf-scientific .research-view-copy p{text-align:left;hyphens:manual;}}
