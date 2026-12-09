@@ -104,7 +104,10 @@
   panels=[...detail.querySelectorAll('[data-research-view]')];
  }
  const links=[...detail.querySelectorAll('[data-view-link]')];
- function select(){const mode=new URL(location.href).searchParams.get('view')==='scientific'?'scientific':'overview';panels.forEach(p=>p.hidden=p.dataset.researchView!==mode);links.forEach(a=>{a.href=modeURL(location.href,a.dataset.viewLink);if(a.dataset.viewLink===mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+ function select(){const mode=new URL(location.href).searchParams.get('view')==='scientific'?'scientific':'overview';
+ const heading=detail.querySelector('.research-audience-header h1[data-title-overview][data-title-scientific]');
+ if(heading){const title=mode==='scientific'?heading.dataset.titleScientific:heading.dataset.titleOverview;heading.textContent=title;document.title=title+' | Saiyong Chen';}
+ panels.forEach(p=>p.hidden=p.dataset.researchView!==mode);links.forEach(a=>{a.href=modeURL(location.href,a.dataset.viewLink);if(a.dataset.viewLink===mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
  links.forEach(a=>a.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(a.href!==location.href)history.pushState(null,'',a.href);select();}));
  window.addEventListener('popstate',select);select();
 })();
