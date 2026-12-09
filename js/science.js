@@ -83,26 +83,13 @@
   modes.forEach(([mode,title])=>{const a=document.createElement('a');a.className='research-audience-link';a.href=modeURL(href,mode);a.setAttribute('aria-label',title+': '+name);a.innerHTML=svg(mode);const tip=document.createElement('span');tip.className='research-audience-label';tip.setAttribute('aria-hidden','true');tip.textContent=title;a.append(tip);links.append(a);});
   academic.replaceChildren(label,links);
  });
- // Detail pages: activate authored panels. For the other empty research pages,
- // supply only a shared header and two empty modes; never replace substantive content.
+ // V8.3.17 — leave unfinished research pages as authored placeholders.
+ // Only explicitly authored audience panels receive the view switch behavior.
  const detail=document.querySelector('.research-detail');if(!detail)return;
  const info=topics.find(t=>t.paths.includes(filename(location.href)));if(!info)return;
  detail.style.setProperty('--research-accent',info.color);
- let panels=[...detail.querySelectorAll('[data-research-view]')];
- if(!panels.length){
-  const section=detail.querySelector('.science-section')||detail;
-  const back=section.querySelector('.research-back');
-  const remainder=[...section.children].filter(e=>e!==back);
-  const empty=remainder.every(e=>!e.textContent.trim()||/^more come soon\.?$/i.test(e.textContent.trim()));
-  if(!empty)return;
-  remainder.forEach(e=>e.remove());
-  const header=document.createElement('header');header.className='research-audience-header';
-  const level=document.createElement('p');level.className='research-level';level.textContent=info.level;
-  const title=document.createElement('h1');title.textContent=info.title;header.append(level,title);section.append(header);
-  const switchRow=document.createElement('div');switchRow.className='research-view-switch-row';const nav=document.createElement('nav');nav.className='research-view-switch';nav.setAttribute('aria-label','Reading mode');switchRow.append(nav);section.append(switchRow);
-  modes.forEach(([mode,label])=>{const a=document.createElement('a');a.href=modeURL(location.href,mode);a.dataset.viewLink=mode;a.textContent=label;nav.append(a);const panel=document.createElement('section');panel.className='research-view-panel';panel.dataset.researchView=mode;const h=document.createElement('h2');h.textContent=label;const p=document.createElement('p');const em=document.createElement('em');em.textContent='More come soon.';p.append(em);panel.append(h,p);section.append(panel);});
-  panels=[...detail.querySelectorAll('[data-research-view]')];
- }
+ const panels=[...detail.querySelectorAll('[data-research-view]')];
+ if(!panels.length)return;
  const links=[...detail.querySelectorAll('[data-view-link]')];
  function select(){const mode=new URL(location.href).searchParams.get('view')==='scientific'?'scientific':'overview';
  const heading=detail.querySelector('.research-audience-header h1[data-title-overview][data-title-scientific]');
