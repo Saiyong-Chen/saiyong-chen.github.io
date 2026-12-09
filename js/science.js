@@ -47,3 +47,64 @@
  tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);select();window.scrollTo(0,0);}));
  addEventListener('hashchange',select);addEventListener('popstate',select);select();
 })();
+
+// V8.3.13 — enhance existing Research markup without replacing user-authored text or SVGs.
+(() => {
+ const topics=[
+  {color:'#ef856e',level:'01 / SOCIAL EMOTIONS',title:'Love & Hatred',paths:['love-hatred.html','hatred.html']},
+  {color:'#50bfa0',level:'02 / SOCIAL BEHAVIOR',title:'Neural Mechanisms of Social Buffering of Fear',paths:['social-buffering-of-fear.html']},
+  {color:'#ec4899',level:'03 / NEURAL CIRCUITS',title:'Functional Architecture of Reciprocal mPFC–BLA Circuits',paths:['reciprocal-mpfc-bla.html']},
+  {color:'#7799ef',level:'04 / SYNAPTIC PLASTICITY',title:'Multicolor Optical Interrogation and Modulation of Neural Circuits',paths:['synaptic-plasticity.html']}
+ ];
+ const filename=url=>new URL(url,location.href).pathname.split('/').pop();
+ const modeURL=(href,mode)=>{const u=new URL(href,location.href);u.searchParams.set('view',mode);return u.href;};
+ const modes=[['overview','Overview'],['scientific','Scientific Details']];
+ const svg=(mode)=>mode==='overview'
+  ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3.2"/><path d="M7.5 9h9M7.5 15h9"/></svg>'
+  : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.9 5.1 6.2 13M13.1 5.1 17.8 13M7.7 15h8.6M2 21h7.8M14.2 21H22"/><circle cx="12" cy="3.5" r="2"/><circle cx="5.7" cy="15" r="2"/><circle cx="18.3" cy="15" r="2"/><circle cx="12" cy="21" r="2.2"/></svg>';
+ document.querySelectorAll('#research .research-topic').forEach((topic,i)=>{
+  const old=topic.querySelector('a.research-card[href]');
+  if(!old)return;
+  const image=old.querySelector('.research-illustration');
+  const academic=old.querySelector('.research-academic');
+  if(!image||!academic)return;
+  const href=old.getAttribute('href');
+  const info=topics.find(t=>t.paths.includes(filename(href)))||topics[i];
+  if(info)topic.style.setProperty('--research-accent',info.color);
+  const name=academic.querySelector('span')?.textContent.trim()||academic.textContent.trim();
+  const card=document.createElement('div');card.className=old.className+' research-audience-card';
+  // Move rather than clone all existing content, retaining user changes.
+  while(old.firstChild)card.append(old.firstChild);
+  old.replaceWith(card);
+  const imageLink=document.createElement('a');imageLink.className='research-image-link';imageLink.href=modeURL(href,'overview');imageLink.setAttribute('aria-label','Overview: '+name);
+  image.replaceWith(imageLink);imageLink.append(image);
+  const label=document.createElement('span');label.className='research-academic-name';label.textContent=name;
+  const links=document.createElement('span');links.className='research-audience-links';
+  modes.forEach(([mode,title])=>{const a=document.createElement('a');a.className='research-audience-link';a.href=modeURL(href,mode);a.setAttribute('aria-label',title+': '+name);a.innerHTML=svg(mode);const tip=document.createElement('span');tip.className='research-audience-label';tip.setAttribute('aria-hidden','true');tip.textContent=title;a.append(tip);links.append(a);});
+  academic.replaceChildren(label,links);
+ });
+ // Detail pages: activate authored panels. For the other empty research pages,
+ // supply only a shared header and two empty modes; never replace substantive content.
+ const detail=document.querySelector('.research-detail');if(!detail)return;
+ const info=topics.find(t=>t.paths.includes(filename(location.href)));if(!info)return;
+ detail.style.setProperty('--research-accent',info.color);
+ let panels=[...detail.querySelectorAll('[data-research-view]')];
+ if(!panels.length){
+  const section=detail.querySelector('.science-section')||detail;
+  const back=section.querySelector('.research-back');
+  const remainder=[...section.children].filter(e=>e!==back);
+  const empty=remainder.every(e=>!e.textContent.trim()||/^more come soon\.?$/i.test(e.textContent.trim()));
+  if(!empty)return;
+  remainder.forEach(e=>e.remove());
+  const header=document.createElement('header');header.className='research-audience-header';
+  const level=document.createElement('p');level.className='research-level';level.textContent=info.level;
+  const title=document.createElement('h1');title.textContent=info.title;header.append(level,title);section.append(header);
+  const switchRow=document.createElement('div');switchRow.className='research-view-switch-row';const nav=document.createElement('nav');nav.className='research-view-switch';nav.setAttribute('aria-label','Reading mode');switchRow.append(nav);section.append(switchRow);
+  modes.forEach(([mode,label])=>{const a=document.createElement('a');a.href=modeURL(location.href,mode);a.dataset.viewLink=mode;a.textContent=label;nav.append(a);const panel=document.createElement('section');panel.className='research-view-panel';panel.dataset.researchView=mode;const h=document.createElement('h2');h.textContent=label;const p=document.createElement('p');const em=document.createElement('em');em.textContent='More come soon.';p.append(em);panel.append(h,p);section.append(panel);});
+  panels=[...detail.querySelectorAll('[data-research-view]')];
+ }
+ const links=[...detail.querySelectorAll('[data-view-link]')];
+ function select(){const mode=new URL(location.href).searchParams.get('view')==='scientific'?'scientific':'overview';panels.forEach(p=>p.hidden=p.dataset.researchView!==mode);links.forEach(a=>{a.href=modeURL(location.href,a.dataset.viewLink);if(a.dataset.viewLink===mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+ links.forEach(a=>a.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(a.href!==location.href)history.pushState(null,'',a.href);select();}));
+ window.addEventListener('popstate',select);select();
+})();
