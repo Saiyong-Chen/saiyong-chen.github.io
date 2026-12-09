@@ -1,16 +1,16 @@
-/* V8.3.8 — Short Bio: confirmed Bio Layout Studio parameters. */
+/* V8.3.9 — Short Bio: 6px leading and paragraph gaps; centered combined text block. */
 .bio-short-page .bio-copy { color:#BFC7CC; font-size:16px; }
 .bio-short-page .bio-copy h1.bio-eyebrow {
   font-size:16px; font-weight:500; line-height:1.4;
   letter-spacing:2.5px; margin:0 0 24px; color:#BFC7CC;
 }
 .bio-short-page .bio-description {
-  font-size:16px; line-height:1.5; color:#BFC7CC;
+  font-size:16px; line-height:22px; color:#BFC7CC;
   text-align:justify; text-align-last:left; hyphens:auto;
 }
-.bio-short-page .bio-description p { margin:0 0 10px; }
+.bio-short-page .bio-description p { margin:0 0 6px; }
 .bio-short-page .bio-description p:last-child { margin-bottom:0; }
-.bio-short-page .bio-links { margin-top:20px; }
+.bio-short-page .bio-links { margin-top:6px; line-height:calc(1em + 6px); row-gap:6px; }
 .bio-short-page .bio-links a,
 .bio-short-page .bio-links .bio-full-link,
 .bio-short-page .bio-cv-pending { color:#BFC7CC; border-bottom-color:currentColor; }
@@ -24,7 +24,10 @@
 .bio-short-page .bio-contact a { color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; overflow-wrap:anywhere; }
 .bio-short-page .bio-contact a:hover { color:#fff; }
 @media (min-width:761px) {
-  .bio-short-page .bio-hero { padding:114px 6.5vw 40px; align-items:flex-start; justify-content:flex-start; }
+  .bio-short-page .bio-hero { padding:24px 6.5vw; align-items:center; justify-content:flex-start; }
+  /* In the collapsed state, compensate for the 6px navigation handle
+     so the complete text block is centered in the viewport, not just the photo. */
+  .bio-short-page:has(.curtain.is-closed) .bio-hero { padding-bottom:calc(24px + var(--bio-edge, 6px)); }
   .bio-short-page .bio-copy { width:42vw; max-width:620px; min-width:0; }
 }
 @media (max-width:760px) {
