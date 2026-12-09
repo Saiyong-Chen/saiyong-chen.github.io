@@ -1,0 +1,30 @@
+/* V8.3.6 — Short Bio only. Preserve Full Bio and the shared layout. */
+.bio-short-page .bio-copy h1.bio-eyebrow {
+  font-size:13px; font-weight:500; line-height:1.4;
+  letter-spacing:2.5px; margin:0 0 22px;
+}
+.bio-short-page .bio-description {
+  font-size:clamp(15px,1.13vw,17px); line-height:1.65;
+  text-align:justify; text-align-last:left; hyphens:auto;
+}
+.bio-short-page .bio-description p { margin:0 0 14px; }
+.bio-short-page .bio-description p:last-child { margin-bottom:0; }
+.bio-short-page .bio-links { margin-top:22px; }
+@media (min-width:761px) {
+  .bio-short-page .bio-hero { padding:clamp(24px,4vh,48px) 6vw; align-items:center; }
+  .bio-short-page .bio-copy { width: min(46vw, 690px); max-width:none; }
+}
+@media (min-width:761px) and (max-width:1100px) {
+  .bio-short-page .bio-copy { width:54vw; }
+}
+@media (min-width:761px) and (max-height:780px) {
+  .bio-short-page .bio-hero { padding-block:24px; }
+  .bio-short-page .bio-copy h1.bio-eyebrow { margin-bottom:16px; }
+  .bio-short-page .bio-description { line-height:1.55; }
+  .bio-short-page .bio-description p { margin-bottom:10px; }
+  .bio-short-page .bio-links { margin-top:16px; }
+}
+@media (max-width:760px) {
+  .bio-short-page .bio-copy { width:100%; max-width:none; }
+  .bio-short-page .bio-description { font-size:16px; line-height:1.65; text-align:left; hyphens:manual; }
+}
