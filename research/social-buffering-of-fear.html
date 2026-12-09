@@ -4,6 +4,20 @@
 #sbf-fig-2 .sbf-figure-ref-link {color:var(--topic-color,#50bfa0);text-decoration:none;font-weight:500;}
 #sbf-fig-2 .sbf-figure-ref-link:hover,#sbf-fig-2 .sbf-figure-ref-link:focus-visible {text-decoration:underline;}
 #sbf-fig-2 .sbf-figure-ref-link sup {font-size:.72em;line-height:0;vertical-align:super;}
+
+/* V8.3.24 — Full-width experimental design and discussion. */
+.sbf-detail .sbf-scientific .research-view-row.sbf-single-column {
+  grid-template-columns:minmax(0,1fr); gap:24px; align-items:start;
+}
+.sbf-detail .sbf-scientific .sbf-single-column .research-view-figure {
+  width:100%; max-width:none; min-width:0; margin:0;
+}
+.sbf-detail .sbf-scientific .sbf-single-column .research-view-figure img {
+  display:block; width:100%; max-width:100%; height:auto;
+}
+@media(max-width:760px) {
+  .sbf-detail .sbf-scientific .research-view-row.sbf-single-column {gap:16px;}
+}
 </style></head>
 <body class="science-page"><div class="science-navigation"><div class="curtain" id="curtain"><div class="curtain-inner" id="primary-panel"><header class="primary-header"><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../bio.html">Bio</a><a href="../science.html" aria-current="page">Science</a><a href="../arts.html">Arts</a><a href="../sports.html">Sports</a></nav></header></div><button class="curtain-handle" type="button" aria-label="Toggle main navigation" aria-controls="primary-panel" aria-expanded="true"><span></span></button></div><nav class="science-tabs" aria-label="Science sections"><a href="../science.html#research" aria-current="page">Research</a><a href="../science.html#publication">Publication</a><a href="../science.html#expertise">Expertise</a><a href="../science.html#blog">Blog</a></nav></div>
 <main class="science-content research-detail sbf-detail" style="--topic-color:#50bfa0;--research-accent:#50bfa0">
@@ -44,7 +58,7 @@
             <p>Fear-related sensory information reaches the lateral amygdala (LA) and is relayed to local circuits in the lateral division of the CeA (CeL). In a simplified model, fear-related CeL neurons inhibit oxytocin receptor (OTR)-expressing inhibitory neurons, thereby disinhibiting neurons in the medial CeA (CeM). During SBF, oxytocin recruits inhibitory CeL circuitry, reducing CeM output to downstream fear effectors and attenuating freezing (Fig. 1). <sup class="sbf-cites">[<a href="#sbf-ref-2" aria-label="Reference 2">2</a>, <a href="#sbf-ref-3" aria-label="Reference 3">3</a>, <a href="#sbf-ref-4" aria-label="Reference 4">4</a>, <a href="#sbf-ref-5" aria-label="Reference 5">5</a>]</sup></p>
             <p>Notably, the fear-reducing effect of a social companion can persist for 24 hours after social buffering, even when the animal is subsequently tested alone. We refer to this persistent effect as SBF retention. <sup class="sbf-cites">[<a href="#sbf-ref-1" aria-label="Reference 1">1</a>]</sup></p>
           </div>
-          <figure class="research-view-figure" id="sbf-fig-1"><img src="../images/science/research/sbf/01-cea-circuit.png?v=8.3.20" alt="Figure 1. CeA circuitry underlying social buffering of fear." width="1920" height="972" loading="lazy"><figcaption><strong>Figure 1. CeA circuitry underlying social buffering of fear.</strong><br>The lateral amygdala (LA) integrates fear-relevant sensory inputs (CS + US) and excites fear-related neurons in the lateral division of the central amygdala (CeL). In this simplified model, these neurons inhibit OTR-expressing neurons, thereby disinhibiting neurons in the medial division of the CeA (CeM) and facilitating fear output under non-buffered conditions. During SBF, OT release contributes to the inhibition of CeM output neurons, consequently suppressing the activity of downstream fear effectors.</figcaption></figure>
+          <figure class="research-view-figure" id="sbf-fig-1"><img src="../images/science/research/sbf/01-cea-circuit.png?v=8.3.20" alt="Figure 1. CeA circuitry underlying social buffering of fear." width="1920" height="839" loading="lazy"><figcaption><strong>Figure 1. CeA circuitry underlying social buffering of fear.</strong><br>The lateral amygdala (LA) integrates fear-relevant sensory inputs (CS + US) and excites fear-related neurons in the lateral division of the central amygdala (CeL). In this simplified model, these neurons inhibit OTR-expressing neurons, thereby disinhibiting neurons in the medial division of the CeA (CeM) and facilitating fear output under non-buffered conditions. During SBF, OT release contributes to the inhibition of CeM output neurons, consequently suppressing the activity of downstream fear effectors.</figcaption></figure>
         </section>
         <section class="research-view-row" aria-labelledby="sbf-section-2">
           <div class="research-view-copy"><h3 id="sbf-section-2">The Unanswered Question</h3>
@@ -63,21 +77,20 @@
           </div>
           <figure class="research-view-figure"><img src="../images/science/research/sbf/03-mpfc-bla.svg" alt="Figure 3. Proposed pathway-specific plasticity during SBF." width="640" height="340" loading="lazy"><figcaption><strong>Figure 3. Proposed pathway-specific plasticity during SBF.</strong><br>During fear expression (upper panel), strengthened synaptic transmission along the PL→BLA pathway promotes CeM output and conditioned fear expression. During SBF (lower panel), socially induced OT release is hypothesized to recruit OTR-expressing neurons in the mPFC, suppressing the activity of fear engrams in the PL while facilitating the recruitment of SBF-related neuronal ensembles in the IL. These processes may induce divergent synaptic plasticity in the two parallel pathways, weakening PL→BLA transmission while strengthening IL→BLA transmission. The resulting shift in the balance between fear-promoting and fear-suppressing circuits may contribute to SBF retention.</figcaption></figure>
         </section>
-        <section class="research-view-row" aria-labelledby="sbf-section-4">
+        <section class="research-view-row sbf-single-column" aria-labelledby="sbf-section-4">
           <div class="research-view-copy"><h3 id="sbf-section-4">Experimental Design</h3>
-            <p>To distinguish immediate social buffering from its retention, we use a conditioned-fear paradigm in rats. After fear conditioning on Day 1, conditioned cues are presented on Day 2 in social or control conditions. On Day 3, cues are presented without a companion to assess whether fear reduction persists. Freezing is used as a behavioral readout. <sup class="sbf-cites"><a href="#sbf-ref-1" aria-label="Reference 1" >[1]</a></sup></p>
+            <p>To distinguish immediate social buffering from its retention, we use a conditioned-fear paradigm in rats. After fear conditioning on Day 1, conditioned cues are presented on Day 2 in social or control conditions. On Day 3, cues are presented without a companion to assess whether fear reduction persists (Fig. 4). Freezing is used as a behavioral readout. <sup class="sbf-cites"><a href="#sbf-ref-1" aria-label="Reference 1" >[1]</a></sup></p>
             <p>To investigate the contribution of prefrontal OT signaling, we combine region- and cell-type-targeted manipulations with behavioral testing. Neural circuit tracing is used to characterize prefrontal–amygdala connectivity.</p>
             <p>We aim to combine pathway-selective optogenetic stimulation and whole-cell electrophysiology to compare functional synaptic transmission in PL→BLA and IL→BLA pathways across behavioral conditions. Spectral selectivity, recording quality and stimulation reliability need to be validated before interpreting pathway-specific changes.</p>
           </div>
           <figure class="research-view-figure"><img src="../images/science/research/sbf/04-experimental-design.svg" alt="Figure 4. Behavioral paradigm and circuit-level investigation." width="640" height="340" loading="lazy"><figcaption><strong>Figure 4. Behavioral paradigm and circuit-level investigation.</strong><br>Draft experimental strategy; the diagram shows the intended comparisons, not completed experiments.</figcaption></figure>
         </section>
-        <section class="research-view-row" aria-labelledby="sbf-section-5">
-          <div class="research-view-copy"><h3 id="sbf-section-5">Results &amp; Interpretation</h3>
+        <section class="research-view-row sbf-single-column" aria-labelledby="sbf-section-5">
+          <div class="research-view-copy"><h3 id="sbf-section-5">Discussion</h3>
             <p>Published observations establish that hypothalamic OT signaling in the CeA is involved in both acute SBF and its retention, whereas local pharmacological activation of OTRs alone does not reproduce the sustained behavioral effect. <sup class="sbf-cites"><a href="#sbf-ref-1" aria-label="Reference 1" >[1]</a></sup></p>
-            <p>The current project tests whether prefrontal OT signaling is necessary for retention and whether social buffering is associated with distinct changes in PL→BLA and IL→BLA synaptic transmission. The proposed plasticity directions are predictions rather than established results.</p>
-            <p>Further experiments are needed to establish whether pathway-specific changes are causally required for persistent fear reduction and to distinguish contributions of upstream circuits from plasticity within the CeA. Project-specific results and statistical analyses will be added here when available.</p>
+            <p>The current project tests whether prefrontal OT signaling is necessary for retention and whether social buffering is associated with distinct changes in PL→BLA and IL→BLA synaptic transmission. The proposed plasticity directions are predictions rather than established results (Fig. 3).</p>
+            <p>Further experiments are needed to establish whether pathway-specific changes are causally required for persistent fear reduction and to distinguish contributions of upstream circuits from plasticity within the CeA.</p>
           </div>
-          <figure class="research-view-figure"><img src="../images/science/research/sbf/05-interpretation.svg" alt="Figure 5. From published observations to testable predictions." width="640" height="340" loading="lazy"><figcaption><strong>Figure 5. From published observations to testable predictions.</strong><br>Conceptual interpretation; no unpublished results or quantitative measurements are shown.</figcaption></figure>
         </section>
       </div>
       <section class="sbf-references" aria-labelledby="sbf-references-title"><h3 id="sbf-references-title">References</h3><ol>
