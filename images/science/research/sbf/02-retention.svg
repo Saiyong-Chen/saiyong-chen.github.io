@@ -11,56 +11,58 @@
 	.st5{fill:none;stroke:#354B56;stroke-linecap:round;}
 	.st6{font-size:16px;}
 	.st7{font-family:'KozGoPr6N-Regular-83pv-RKSJ-H';}
-	.st8{fill:#50BFA0;}
-	.st9{font-size:13px;}
-	.st10{fill:#85959D;}
-	.st11{font-size:28px;}
-	.st12{fill:none;stroke:#50BFA0;stroke-width:2;stroke-miterlimit:10;}
+	.st8{font-size:10.494px;}
+	.st9{fill:#50BFA0;}
+	.st10{font-size:13px;}
+	.st11{fill:#85959D;}
+	.st12{font-size:28px;}
+	.st13{font-size:9.328px;}
+	.st14{fill:none;stroke:#50BFA0;stroke-width:2;stroke-miterlimit:10;}
 </style>
 <text transform="matrix(1 0 0 1 195.6523 26)" class="st0 st1 st2">Immediate buffering ≠ retention</text>
 <text transform="matrix(1 0 0 1 345.3882 81.0007)" class="st3 st1 st4">Day 2 · Acute</text>
 <text transform="matrix(1 0 0 1 503.3845 81.0007)" class="st3 st1 st4">Day 3 · Alone</text>
 <path class="st5" d="M16,149h608"/>
 <text transform="matrix(1 0 0 1 22 119.0007)" class="st3 st1 st6">Social companion </text>
-<text transform="matrix(0.583 0 0 0.583 152.7422 113.0066)" class="st3 st7 st2">①</text>
-<text transform="matrix(1 0 0 1 350.9746 135.0007)" class="st8 st1 st9">Reduced fear</text>
-<text transform="matrix(1 0 0 1 508.9746 135.0007)" class="st8 st1 st9">Reduced fear</text>
+<text transform="matrix(1 0 0 1 152.7422 113.0065)" class="st3 st7 st8">①</text>
+<text transform="matrix(1 0 0 1 350.9746 135.0007)" class="st9 st1 st10">Reduced fear</text>
+<text transform="matrix(1 0 0 1 508.9746 135.0007)" class="st9 st1 st10">Reduced fear</text>
 <path class="st5" d="M16,219h608"/>
 <text transform="matrix(1 0 0 1 22 189.0007)" class="st3 st1 st6">CeA OTR agonist alone </text>
-<text transform="matrix(0.583 0 0 0.583 195.4219 183.0066)" class="st3 st7 st2">②</text>
-<text transform="matrix(1 0 0 1 350.9746 205.0007)" class="st8 st1 st9">Reduced fear</text>
-<text transform="matrix(1 0 0 1 534 182.0007)" class="st10 st1 st11">—</text>
-<text transform="matrix(1 0 0 1 512.7039 205.0007)" class="st10 st1 st9">No buffering</text>
+<text transform="matrix(1 0 0 1 195.4219 183.0065)" class="st3 st7 st8">②</text>
+<text transform="matrix(1 0 0 1 350.9746 205.0007)" class="st9 st1 st10">Reduced fear</text>
+<text transform="matrix(1 0 0 1 534 182.0007)" class="st11 st1 st12">—</text>
+<text transform="matrix(1 0 0 1 512.7039 205.0007)" class="st11 st1 st10">No buffering</text>
 <path class="st5" d="M16,289h608"/>
 <text transform="matrix(1 0 0 1 22 259.0007)" class="st3 st1 st6">SBF + CeA OTR blockade </text>
-<text transform="matrix(0.583 0 0 0.583 213.6328 253.0066)" class="st3 st7 st2">③</text>
-<text transform="matrix(1 0 0 1 376 252.0007)" class="st10 st1 st11">—</text>
-<text transform="matrix(1 0 0 1 354.7039 275.0007)" class="st10 st1 st9">No buffering</text>
-<text transform="matrix(1 0 0 1 534 252.0007)" class="st10 st1 st11">—</text>
-<text transform="matrix(1 0 0 1 512.7039 275.0007)" class="st10 st1 st9">No buffering</text>
-<text transform="matrix(1 0 0 1 192.698 327.0001)" class="st10 st1 st9">Qualitative summary of published findings </text>
-<text transform="matrix(0.583 0 0 0.583 436.9304 321.6719)" class="st10 st1 st6">[2]</text>
+<text transform="matrix(1 0 0 1 213.6328 253.0065)" class="st3 st7 st8">③</text>
+<text transform="matrix(1 0 0 1 376 252.0007)" class="st11 st1 st12">—</text>
+<text transform="matrix(1 0 0 1 354.7039 275.0007)" class="st11 st1 st10">No buffering</text>
+<text transform="matrix(1 0 0 1 534 252.0007)" class="st11 st1 st12">—</text>
+<text transform="matrix(1 0 0 1 512.7039 275.0007)" class="st11 st1 st10">No buffering</text>
+<text transform="matrix(1 0 0 1 192.698 327.0001)" class="st11 st1 st10">Qualitative summary of published findings </text>
+<text transform="matrix(1 0 0 1 436.9307 321.6721)" class="st11 st1 st13">[1]</text>
 <g>
 	<g>
-		<line class="st12" x1="546.1" y1="93" x2="546.1" y2="112.4"/>
+		<line class="st14" x1="546.1" y1="93" x2="546.1" y2="112.4"/>
 		<g>
-			<polygon class="st8" points="537.9,105.8 539.4,104.4 546.1,111.6 552.8,104.4 554.3,105.8 546.1,114.6 			"/>
+			<polygon class="st9" points="537.9,105.8 539.4,104.4 546.1,111.6 552.8,104.4 554.3,105.8 546.1,114.6 			"/>
 		</g>
 	</g>
 </g>
 <g>
 	<g>
-		<line class="st12" x1="388.1" y1="93" x2="388.1" y2="112.4"/>
+		<line class="st14" x1="388.1" y1="93" x2="388.1" y2="112.4"/>
 		<g>
-			<polygon class="st8" points="379.9,105.8 381.4,104.4 388.1,111.6 394.8,104.4 396.3,105.8 388.1,114.6 			"/>
+			<polygon class="st9" points="379.9,105.8 381.4,104.4 388.1,111.6 394.8,104.4 396.3,105.8 388.1,114.6 			"/>
 		</g>
 	</g>
 </g>
 <g>
 	<g>
-		<line class="st12" x1="388.1" y1="163" x2="388.1" y2="182.4"/>
+		<line class="st14" x1="388.1" y1="163" x2="388.1" y2="182.4"/>
 		<g>
-			<polygon class="st8" points="379.9,175.8 381.4,174.4 388.1,181.6 394.8,174.4 396.3,175.8 388.1,184.6 			"/>
+			<polygon class="st9" points="379.9,175.8 381.4,174.4 388.1,181.6 394.8,174.4 396.3,175.8 388.1,184.6 			"/>
 		</g>
 	</g>
 </g>
