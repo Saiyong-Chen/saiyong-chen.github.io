@@ -1,0 +1,47 @@
+/* V8.3.5 — Short Bio and Full Bio with end-of-article footer reveal. */
+.bio-short-page .bio-copy h1 { font-size:clamp(32px,3.5vw,48px); margin-bottom:6px; }
+.bio-short-page .bio-eyebrow { margin-bottom:10px; }
+.bio-short-page .bio-subtitle { margin-bottom:16px; font-size:clamp(17px,1.7vw,23px); }
+.bio-short-page .bio-description { font-size:clamp(14px,1.13vw,17px); line-height:1.5; }
+.bio-short-page .bio-description p { margin:0 0 12px; }
+.bio-short-page .bio-links { margin-top:16px; gap:12px 24px; font-size:14px; }
+.bio-short-page .bio-links .bio-full-link { color:#fff; }
+.bio-short-page .bio-links .bio-full-link:hover { color:#dce8ed; }
+/* The single grid cell overlays the article on a viewport-height sticky image.
+   The hero boundary releases the image as the footer enters the viewport. */
+.bio-full-page .bio-hero {
+  --bio-visible-height:calc(100svh - var(--bio-hero-nav) - var(--bio-edge));
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto;
+  align-items:start; padding:0; background:#142027;
+}
+.bio-full-page .bio-backgrounds {
+  grid-area:1/1; position:sticky; inset:auto;
+  top:calc(var(--bio-hero-nav) + var(--bio-edge));
+  width:100%; height:var(--bio-visible-height); z-index:0;
+  aspect-ratio:auto; align-self:start; pointer-events:none;
+}
+.bio-full-page .bio-copy {
+  grid-area:1/1; position:relative; z-index:1; margin:56px 6vw;
+}
+.bio-full-page .bio-copy { width:min(58%, 760px); max-width:760px; }
+.bio-full-page .bio-description { overflow-wrap:anywhere; }
+.bio-full-page .bio-description h2 { font-size:clamp(20px,2vw,26px); line-height:1.35; font-weight:500; margin:32px 0 14px; }
+.bio-full-page .bio-back-link { display:inline-block; color:#fff; text-decoration:none; font-size:14px; margin:0 0 24px; }
+.bio-full-page .bio-back-link:hover { text-decoration:underline; }
+@media (min-width:761px) {
+  .bio-short-page .bio-hero { padding:clamp(18px,3vh,42px) 6vw; }
+  .bio-short-page .bio-copy { width:48%; max-width:660px; }
+}
+@media (min-width:761px) and (max-height:780px) {
+  .bio-short-page .bio-eyebrow { margin-bottom:6px; }
+  .bio-short-page .bio-subtitle { margin-bottom:12px; }
+  .bio-short-page .bio-description p { margin-bottom:9px; }
+  .bio-short-page .bio-links { margin-top:10px; }
+}
+@media (max-width:760px) {
+  .bio-short-page .bio-description { font-size:16px; line-height:1.6; }
+  .bio-full-page .bio-copy { width:100%; max-width:none; margin:0; padding:36px 24px 48px; background:rgba(20,32,39,.60); }
+  .bio-full-page .bio-hero { min-height:calc(100svh - var(--bio-hero-nav) - var(--bio-edge)); }
+}
+
+.bio-full-page .bio-motion { z-index:2; }
