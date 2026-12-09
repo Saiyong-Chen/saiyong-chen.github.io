@@ -1,23 +1,23 @@
-/* V8.3.9 — Short Bio: 6px leading and paragraph gaps; centered combined text block. */
+/* V8.3.11 — Final Short Bio settings from Bio Layout Studio V3. */
 .bio-short-page .bio-copy { color:#BFC7CC; font-size:16px; }
 .bio-short-page .bio-copy h1.bio-eyebrow {
   font-size:16px; font-weight:500; line-height:1.4;
   letter-spacing:2.5px; margin:0 0 24px; color:#BFC7CC;
 }
 .bio-short-page .bio-description {
-  font-size:16px; line-height:22px; color:#BFC7CC;
+  font-size:16px; line-height:24.5px; color:#BFC7CC;
   text-align:justify; text-align-last:left; hyphens:auto;
 }
 .bio-short-page .bio-description p { margin:0 0 6px; }
 .bio-short-page .bio-description p:last-child { margin-bottom:0; }
-.bio-short-page .bio-links { margin-top:6px; line-height:calc(1em + 6px); row-gap:6px; }
+.bio-short-page .bio-links { margin-top:16px; line-height:22px; font-size:16px; gap:6px 24px; }
 .bio-short-page .bio-links a,
 .bio-short-page .bio-links .bio-full-link,
 .bio-short-page .bio-cv-pending { color:#BFC7CC; border-bottom-color:currentColor; }
 .bio-short-page .bio-links a:hover,
 .bio-short-page .bio-links .bio-full-link:hover { color:#fff; }
 /* Separate contact block, aligned to the same reading column. */
-.bio-short-page .bio-contact { margin-top:28px; font-size:16px; line-height:1.5; color:#BFC7CC; text-align:left; }
+.bio-short-page .bio-contact { margin-top:48px; font-size:16px; line-height:1.5; color:#BFC7CC; text-align:left; }
 .bio-short-page .bio-contact h2 { margin:0 0 8px; font-size:16px; font-weight:500; line-height:1.4; }
 .bio-short-page .bio-contact p { margin:0 0 4px; }
 .bio-short-page .bio-contact p:last-child { margin-bottom:0; }
@@ -25,12 +25,52 @@
 .bio-short-page .bio-contact a:hover { color:#fff; }
 @media (min-width:761px) {
   .bio-short-page .bio-hero { padding:24px 6.5vw; align-items:center; justify-content:flex-start; }
-  /* In the collapsed state, compensate for the 6px navigation handle
-     so the complete text block is centered in the viewport, not just the photo. */
-  .bio-short-page:has(.curtain.is-closed) .bio-hero { padding-bottom:calc(24px + var(--bio-edge, 6px)); }
-  .bio-short-page .bio-copy { width:42vw; max-width:620px; min-width:0; }
+  /* Compensate for the navigation height, so the block is centered in the entire viewport. */
+  .bio-short-page .bio-hero { padding-bottom:calc(24px + var(--bio-hero-nav) + var(--bio-edge, 6px)); }
+  .bio-short-page .bio-copy { width:40vw; max-width:620px; min-width:0; flex:none; display:flex; flex-direction:column; margin:0; padding:0; }
 }
 @media (max-width:760px) {
   .bio-short-page .bio-copy { width:100%; max-width:none; }
   .bio-short-page .bio-description { text-align:left; hyphens:manual; }
+}
+
+/* A semantic button with the same dimensions and styling as the former link. */
+.bio-short-page .bio-links button.bio-full-link {
+  appearance:none; background:none; border:0; border-bottom:1px solid currentColor;
+  border-radius:0; padding:0 0 5px; margin:0; font:inherit; color:inherit;
+  cursor:pointer; text-align:left;
+}
+.bio-short-page .bio-links button.bio-full-link:hover { color:#fff; }
+.bio-short-page .bio-links button.bio-full-link:focus-visible { outline:1px solid currentColor; outline-offset:4px; }
+/* Native dialog, as on Home. The header remains visible while only the body scrolls. */
+#full-bio-dialog {
+  box-sizing:border-box; width:min(92vw,686px); max-width:none;
+  max-height:90vh; max-height:90dvh; margin:auto; padding:0;
+  border:1px solid #354b56; border-radius:4px; background:#10181E;
+  color:#BFC7CC; font:16px/24.5px Helvetica,Arial,sans-serif;
+  overflow:hidden; color-scheme:dark;
+}
+#full-bio-dialog[open] { display:flex; flex-direction:column; }
+#full-bio-dialog::backdrop { background:rgba(9,15,19,.68); }
+#full-bio-dialog .full-bio-header {
+  flex:none; display:flex; justify-content:space-between; align-items:center;
+  gap:16px; padding:22px 32px 14px; border-bottom:1px solid #354b56;
+  background:#10181E;
+}
+#full-bio-title { margin:0; font-size:16px; font-weight:500; letter-spacing:2.5px; line-height:1.4; text-transform:uppercase; }
+#close-full-bio { appearance:none; padding:0 4px; border:0; background:none; color:inherit; font:28px/1 Helvetica,Arial,sans-serif; cursor:pointer; }
+#close-full-bio:hover { color:#fff; }
+#close-full-bio:focus-visible { outline:1px solid currentColor; outline-offset:3px; }
+#full-bio-dialog .full-bio-scroll { flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; padding:24px 32px 32px; scrollbar-color:#657780 #10181E; }
+#full-bio-dialog .full-bio-text { font:inherit; text-align:justify; text-align-last:left; hyphens:auto; overflow-wrap:break-word; }
+#full-bio-dialog .full-bio-text p { margin:0 0 6px; }
+#full-bio-dialog .full-bio-text p:last-child { margin-bottom:0; }
+#full-bio-dialog .full-bio-text h3 { margin:24px 0 6px; font-size:16px; font-weight:700; line-height:24.5px; text-align:left; }
+#full-bio-dialog .full-bio-text strong { font-weight:700; }
+html.full-bio-open { overflow:hidden; }
+@media(max-width:760px) {
+  #full-bio-dialog { width:94vw; max-height:94vh; max-height:94dvh; }
+  #full-bio-dialog .full-bio-header { padding:16px 20px 12px; }
+  #full-bio-dialog .full-bio-scroll { padding:20px; }
+  #full-bio-dialog .full-bio-text { text-align:left; hyphens:manual; }
 }
