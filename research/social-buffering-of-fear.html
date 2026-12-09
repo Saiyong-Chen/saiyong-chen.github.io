@@ -18,6 +18,22 @@
 @media(max-width:760px) {
   .sbf-detail .sbf-scientific .research-view-row.sbf-single-column {gap:16px;}
 }
+
+/* V8.3.25 — Single-column sections share the two-column content width. */
+.sbf-detail .sbf-scientific .research-view-grid,
+.sbf-detail .sbf-scientific .research-view-row,
+.sbf-detail .sbf-scientific .sbf-references {
+  box-sizing:border-box; width:100%; max-width:none; min-width:0;
+  margin-inline:0; justify-self:stretch;
+}
+.sbf-detail .sbf-scientific .sbf-single-column .research-view-copy,
+.sbf-detail .sbf-scientific .sbf-single-column .research-view-copy p,
+.sbf-detail .sbf-scientific .sbf-references ol,
+.sbf-detail .sbf-scientific .sbf-references li {
+  box-sizing:border-box; width:100%; max-width:none; min-width:0;
+  margin-inline:0;
+}
+.sbf-detail .sbf-scientific .sbf-references li {width:auto; overflow-wrap:anywhere;}
 </style></head>
 <body class="science-page"><div class="science-navigation"><div class="curtain" id="curtain"><div class="curtain-inner" id="primary-panel"><header class="primary-header"><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../bio.html">Bio</a><a href="../science.html" aria-current="page">Science</a><a href="../arts.html">Arts</a><a href="../sports.html">Sports</a></nav></header></div><button class="curtain-handle" type="button" aria-label="Toggle main navigation" aria-controls="primary-panel" aria-expanded="true"><span></span></button></div><nav class="science-tabs" aria-label="Science sections"><a href="../science.html#research" aria-current="page">Research</a><a href="../science.html#publication">Publication</a><a href="../science.html#expertise">Expertise</a><a href="../science.html#blog">Blog</a></nav></div>
 <main class="science-content research-detail sbf-detail" style="--topic-color:#50bfa0;--research-accent:#50bfa0">
