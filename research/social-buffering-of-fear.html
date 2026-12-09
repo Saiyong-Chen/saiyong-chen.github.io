@@ -34,6 +34,22 @@
   margin-inline:0;
 }
 .sbf-detail .sbf-scientific .sbf-references li {width:auto; overflow-wrap:anywhere;}
+
+/* V8.3.27 — Figure 4 and its legend share one centered reading width. */
+.sbf-detail .sbf-scientific .sbf-single-column #sbf-fig-4 {
+  box-sizing:border-box; display:block; width:62%; max-width:none; min-width:0;
+  margin-inline:auto; justify-self:center;
+}
+.sbf-detail .sbf-scientific #sbf-fig-4 img,
+.sbf-detail .sbf-scientific #sbf-fig-4 figcaption {
+  box-sizing:border-box; display:block; width:100%; max-width:100%; min-width:0;
+  margin-inline:0; padding-inline:0;
+}
+.sbf-detail .sbf-scientific #sbf-fig-4 img {height:auto;}
+.sbf-detail .sbf-scientific #sbf-fig-4 figcaption {text-align:left;overflow-wrap:break-word;}
+@media(max-width:760px) {
+  .sbf-detail .sbf-scientific .sbf-single-column #sbf-fig-4 {width:100%;}
+}
 </style></head>
 <body class="science-page"><div class="science-navigation"><div class="curtain" id="curtain"><div class="curtain-inner" id="primary-panel"><header class="primary-header"><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../bio.html">Bio</a><a href="../science.html" aria-current="page">Science</a><a href="../arts.html">Arts</a><a href="../sports.html">Sports</a></nav></header></div><button class="curtain-handle" type="button" aria-label="Toggle main navigation" aria-controls="primary-panel" aria-expanded="true"><span></span></button></div><nav class="science-tabs" aria-label="Science sections"><a href="../science.html#research" aria-current="page">Research</a><a href="../science.html#publication">Publication</a><a href="../science.html#expertise">Expertise</a><a href="../science.html#blog">Blog</a></nav></div>
 <main class="science-content research-detail sbf-detail" style="--topic-color:#50bfa0;--research-accent:#50bfa0">
@@ -98,7 +114,7 @@
             <p>To distinguish immediate social buffering from its retention, we use a conditioned-fear paradigm in rats. After fear conditioning on Day 1, conditioned cues are presented on Day 2 in social or control conditions. On Day 3, cues are presented without a companion to assess whether fear reduction persists (Fig. 4). Freezing is used as a behavioral readout. <sup class="sbf-cites"><a href="#sbf-ref-1" aria-label="Reference 1" >[1]</a></sup></p>
             <p>To investigate the contribution of prefrontal OT signaling, we combine region- and cell-type-targeted manipulations with behavioral testing. Neural circuit tracing is used to characterize prefrontal–amygdala connectivity. We aim to combine pathway-selective optogenetic stimulation and whole-cell electrophysiology to compare functional synaptic transmission in PL→BLA and IL→BLA pathways across behavioral conditions. Spectral selectivity, recording quality and stimulation reliability need to be validated before interpreting pathway-specific changes.</p>
           </div>
-          <figure class="research-view-figure"><img src="../images/science/research/sbf/04-experimental-design.svg" alt="Figure 4. Behavioral paradigm and circuit-level investigation." width="640" height="340" loading="lazy"><figcaption><strong>Figure 4. Behavioral paradigm and circuit-level investigation.</strong><br>Draft experimental strategy; the diagram shows the intended comparisons, not completed experiments.</figcaption></figure>
+          <figure class="research-view-figure" id="sbf-fig-4"><img src="../images/science/research/sbf/04-experimental-design.svg" alt="Figure 4. Behavioral paradigm for assessing social buffering of fear and its retention." width="640" height="340" loading="lazy"><figcaption><strong>Figure 4. Behavioral paradigm for assessing social buffering of fear and its retention.</strong><br>On Day 1, rats undergo habituation followed by auditory fear conditioning (FC). On Day 2, conditioned fear is first assessed in the absence of a social companion. Three hours later, rats undergo habituation and subsequent exposure to the conditioned stimulus in the presence of either a social companion (Companion group) or a dummy rat (No Companion group). On Day 3, conditioned fear is reassessed in the absence of a companion to evaluate SBF retention. Freezing behavior is used as a measure of conditioned fear throughout the paradigm. The schematic illustrates the immediate and sustained fear-reducing effects of social companionship on day 2 and day 3, respectively.</figcaption></figure>
         </section>
         <section class="research-view-row sbf-single-column" aria-labelledby="sbf-section-5">
           <div class="research-view-copy"><h3 id="sbf-section-5">Discussion</h3>
