@@ -158,3 +158,18 @@
 }`;
  document.head.append(style);
 })();
+
+
+// V8.4.6 — Center the third and fourth SBF Overview figure captions only.
+(() => {
+ const overview=document.querySelector('.sbf-detail .sbf-overview[data-research-view="overview"]');
+ if(!overview)return;
+ const style=document.createElement('style');
+ style.id='sbf-overview-v8-4-6';
+ style.textContent=`
+.sbf-detail .sbf-overview #sbf-overview-fig-3 figcaption,
+.sbf-detail .sbf-overview #sbf-overview-fig-4 figcaption {
+  text-align:center;
+}`;
+ document.head.append(style);
+})();
