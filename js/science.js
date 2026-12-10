@@ -98,3 +98,36 @@
  links.forEach(a=>a.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(a.href!==location.href)history.pushState(null,'',a.href);select();}));
  window.addEventListener('popstate',select);select();
 })();
+
+// V8.4.4 — SBF Overview: opening copy, first caption, justified body text.
+// Scoped to Overview only. Scientific Details, Figure 4 and all other pages are untouched.
+(() => {
+ const overview=document.querySelector('.sbf-detail .sbf-overview[data-research-view="overview"]');
+ if(!overview)return;
+ const copy=overview.querySelector('[aria-labelledby="sbf-overview-1"] .research-view-copy');
+ const paragraphs=copy?.querySelectorAll('p');
+ if(paragraphs?.length===2){
+  paragraphs[0].textContent='Imagine walking alone through a dark, unfamiliar place. A sudden noise may make you freeze or cause your heart rate to increase. Now imagine walking through the same place with someone you trust. Nothing about your surroundings has changed, yet you may feel much safer.';
+  paragraphs[1].textContent='The presence of a social companion can reduce our fear, even when the potential threat remains unchanged. This phenomenon is known as the social buffering of fear (SBF). Interestingly, this phenomenon is not unique to humans. Similar effects have also been observed in rats, providing an opportunity to explore the neural mechanisms underlying this companionship-induced reduction in fear.';
+ }
+ const caption=overview.querySelector('#sbf-overview-fig-1 figcaption');
+ if(caption)caption.textContent='Social companionship can immediately reduce fear.';
+ const style=document.createElement('style');
+ style.id='sbf-overview-v8-4-4';
+ style.textContent=`
+.sbf-detail .sbf-overview .research-view-copy p {
+  text-align:justify;
+  text-align-last:left;
+  hyphens:auto;
+}
+.sbf-detail .sbf-overview #sbf-overview-fig-1 figcaption {
+  text-align:center;
+}
+@media(max-width:760px) {
+  .sbf-detail .sbf-overview .research-view-copy p {
+    text-align:left;
+    hyphens:manual;
+  }
+}`;
+ document.head.append(style);
+})();
