@@ -113,8 +113,17 @@ html.video-bio-open { overflow:hidden; }
   style.textContent = `
 .cv-zh, html[lang^="zh"] .cv-en { display:none; }
 html[lang^="zh"] .cv-zh { display:inline; }
-.bio-short-page .bio-links button#open-cv { color:inherit; }
-.bio-short-page .bio-links button#open-cv:hover { color:#fff; }
+/* Match the other Bio links in both states; override the old pending-CV opacity. */
+.bio-short-page .bio-links button#open-cv {
+  opacity:1;
+  color:inherit;
+  border-bottom-color:currentColor;
+}
+.bio-short-page .bio-links button#open-cv:hover {
+  opacity:1;
+  color:#fff;
+  border-bottom-color:currentColor;
+}
 #cv-dialog { box-sizing:border-box; width:min(82vw,1100px); max-width:none; height:90vh; height:90dvh; max-height:90vh; max-height:90dvh; margin:auto; padding:0; border:1px solid rgba(226,236,242,.26); border-radius:18px; background:rgba(132,146,156,.96); color:#18232b; font:16px/1.5 Helvetica,Arial,sans-serif; overflow:hidden; box-shadow:0 24px 72px rgba(6,12,18,.44); }
 #cv-dialog[open] { display:flex; flex-direction:column; }
 #cv-dialog::backdrop { background:rgba(6,10,14,.62); backdrop-filter:blur(5px); }
