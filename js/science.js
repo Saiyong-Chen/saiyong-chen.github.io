@@ -131,3 +131,30 @@
 }`;
  document.head.append(style);
 })();
+
+
+// V8.4.5 — SBF Overview: retention narrative and centered second caption.
+(() => {
+ const overview=document.querySelector('.sbf-detail .sbf-overview[data-research-view="overview"]');
+ if(!overview)return;
+ const copy=overview.querySelector('[aria-labelledby="sbf-overview-2"] .research-view-copy');
+ if(copy){
+  const heading=copy.querySelector('#sbf-overview-2');
+  const paragraphs=copy.querySelectorAll('p');
+  if(heading)heading.textContent='Can the fear-reducing effect persist?';
+  if(paragraphs.length===2||paragraphs.length===3){
+   paragraphs[0].textContent='Interestingly, our laboratory discovered that the fear-reducing effect of social companionship is not limited to the moment of social interaction. In rats, it can last until the following day, even when they face the same situation alone.';
+   paragraphs[1].textContent='In our experiments, rats first learn to associate a sound with an unpleasant experience on the first day. When exposed to the same sound the next day, rats accompanied by another rat show less fear than those accompanied by a dummy rat. More remarkably, when exposed to the sound alone on the third day, rats that previously experienced social companionship still exhibit reduced freezing, a common behavioral sign of fear, indicating that the fear-reducing effect persists. This raises an intriguing question: could the experience of facing fear with a companion lead to the formation of a long-lasting safety memory?';
+   if(paragraphs.length===3)paragraphs[2].remove();
+  }
+ }
+ const caption=overview.querySelector('#sbf-overview-fig-2 figcaption');
+ if(caption)caption.textContent='Rats show reduced fear in the presence of a social companion on the day after fear learning. This fear-reducing effect can persist for at least 24 hours.';
+ const style=document.createElement('style');
+ style.id='sbf-overview-v8-4-5';
+ style.textContent=`
+.sbf-detail .sbf-overview #sbf-overview-fig-2 figcaption {
+  text-align:center;
+}`;
+ document.head.append(style);
+})();
