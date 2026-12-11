@@ -25,15 +25,13 @@ body.bio-page:has(.bio-navigation .curtain.is-closed) {--bio-edge:15px;}
 .science-navigation .curtain.is-closed .curtain-handle .curtain-menu-hint {display:inline-flex;}
 .science-navigation .curtain .curtain-menu-hint svg {display:block; flex:none;}
 .science-navigation .curtain .curtain-handle:hover .curtain-menu-hint {color:#354b56;}
-/* V8.4.9 — reverse compact Menu colors only on Bio and Research. */
+/* V8.4.12 — reverse compact Menu colors on Bio and all Science sections. */
 body.bio-page .bio-navigation .curtain.is-closed .curtain-handle,
-body.science-page:has(#research.science-section:not([hidden])) .science-navigation .curtain.is-closed .curtain-handle,
-body.science-page:has(.research-detail) .science-navigation .curtain.is-closed .curtain-handle {
+body.science-page .science-navigation .curtain.is-closed .curtain-handle {
   background:#293D47;
 }
 body.bio-page .bio-navigation .curtain.is-closed .curtain-handle .curtain-menu-hint,
-body.science-page:has(#research.science-section:not([hidden])) .science-navigation .curtain.is-closed .curtain-handle .curtain-menu-hint,
-body.science-page:has(.research-detail) .science-navigation .curtain.is-closed .curtain-handle .curtain-menu-hint {
+body.science-page .science-navigation .curtain.is-closed .curtain-handle .curtain-menu-hint {
   color:#fff;
 }
 `;
