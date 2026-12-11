@@ -1,6 +1,8 @@
 // Bio V8.3.12: HTML image order determines playback order.
 const HOLD_MS = 8000;
 const FADE_MS = 1500;
+// V8.4.11 — Exclude the Qinghai photo before initializing the slideshow.
+document.querySelectorAll('.bio-backgrounds .bio-slide[src$="/03_Qinghai_Lake_Background.webp"]').forEach(image => image.remove());
 const slides = [...document.querySelectorAll('.bio-slide')];
 const toggle = document.querySelector('.bio-motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
