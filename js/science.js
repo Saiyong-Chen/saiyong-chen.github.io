@@ -1,44 +1,103 @@
 'use strict';
+// V8.4.7 — Discoverable curtain navigation; preserve the shared page controller.
 (() => {
  const curtain=document.querySelector('.curtain');
  const panel=document.querySelector('#primary-panel');
  const handle=document.querySelector('.curtain-handle');
- const mobile=matchMedia('(hover:none), (pointer:coarse)').matches || (navigator.maxTouchPoints>0 && (matchMedia('(max-width: 1024px)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)));
- const desktop={matches:!mobile};
- document.body.classList.toggle('is-touch',mobile);
- let timer;
- function setOpen(open){clearTimeout(timer);curtain.classList.toggle('is-closed',!open);handle.setAttribute('aria-expanded',String(open));panel.inert=!open;}
- function scheduleClose(){clearTimeout(timer);timer=setTimeout(()=>{if(!curtain.matches(':hover')&&!curtain.contains(document.activeElement))setOpen(false);},800);}
- curtain.addEventListener('pointerenter',e=>{if(desktop.matches&&e.pointerType!=='touch')setOpen(true);});
- curtain.addEventListener('pointerleave',e=>{if(desktop.matches&&e.pointerType!=='touch')scheduleClose();});
- let mobileTouch=false, start=null, suppressClickUntil=0;
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
- function mobileClose(delay){clearTimeout(timer);timer=setTimeout(function close(){if(mobileTouch){timer=setTimeout(close,150);return;}if(panel.contains(document.activeElement))document.activeElement.blur();setOpen(false);},delay);}
- function revealMobile(){setOpen(true);mobileClose(2000+(motion.matches?0:400));}
- handle.addEventListener('click',()=>{if(desktop.matches){setOpen(curtain.classList.contains('is-closed'));return;}if(Date.now()<suppressClickUntil)return;if(curtain.classList.contains('is-closed'))revealMobile();else setOpen(false);});
- // Native touch events also work on mobile browsers with incomplete Pointer Events support.
  const navigation=document.querySelector('.science-navigation');
+ if(!curtain||!panel||!handle||!navigation)return;
+ const mobile=matchMedia('(hover:none), (pointer:coarse)').matches || (navigator.maxTouchPoints>0 && (matchMedia('(max-width: 1024px)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)));
+ document.body.classList.toggle('is-touch',mobile);
+ const style=document.createElement('style');
+ style.id='curtain-navigation-v8-4-7';
+ style.textContent=`
+body.science-page { --science-edge:28px; }
+body.bio-page { --bio-edge:28px; }
+.science-navigation .curtain .curtain-handle {
+  box-sizing:border-box; display:flex; align-items:center; justify-content:center;
+  gap:5px; width:100%; height:28px; padding:0; border:0;
+  background:#fff; color:#657780; font:400 12px/1 Helvetica,Arial,sans-serif;
+  cursor:pointer; position:relative;
+}
+.science-navigation .curtain .curtain-handle .curtain-menu-label {
+  display:none; width:auto; height:auto; background:none; border-radius:0; opacity:1;
+}
+.science-navigation .curtain.is-closed .curtain-handle .curtain-menu-label {display:inline;}
+.science-navigation .curtain .curtain-handle .curtain-menu-arrow {display:block; width:12px; height:12px; flex:none; transform:rotate(180deg);}
+.science-navigation .curtain.is-closed .curtain-handle .curtain-menu-arrow {transform:none;}
+.science-navigation .curtain .curtain-handle:hover {color:#354b56;}
+.science-navigation .curtain .curtain-handle:focus-visible {outline:2px solid #b76b43; outline-offset:-2px;}
+.science-navigation .curtain .curtain-handle::after {display:none;}
+body.science-page.is-touch {--science-edge:44px;}
+body.bio-page.is-touch {--bio-edge:44px;}
+body.is-touch .science-navigation .curtain .curtain-handle {height:44px;touch-action:none;}
+`;
+ document.head.append(style);
+ handle.innerHTML='<span class="curtain-menu-label" aria-hidden="true">Menu</span><svg class="curtain-menu-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 6 5 5 5-5"/></svg>';
+ let initial=true, pinned=false, blockedHover=false;
+ let initialTimer, closeTimer, hoverTimer;
+ let mobileTouch=false, start=null, suppressClickUntil=0;
+ const isOpen=()=>!curtain.classList.contains('is-closed');
+ function setOpen(open){
+   clearTimeout(closeTimer); clearTimeout(hoverTimer);
+   curtain.classList.toggle('is-closed',!open);
+   handle.setAttribute('aria-expanded',String(open));
+   handle.setAttribute('aria-label',open?'Close main menu':'Open main menu');
+   panel.inert=!open;
+ }
+ function endInitial(){initial=false;clearTimeout(initialTimer);}
+ function openPinned(){endInitial();pinned=true;blockedHover=false;setOpen(true);}
+ function closeExplicitly(){endInitial();pinned=false;blockedHover=!mobile;setOpen(false);}
+ function scheduleClose(){
+   clearTimeout(closeTimer);
+   if(initial||pinned||mobile)return;
+   closeTimer=setTimeout(()=>{if(!curtain.matches(':hover')&&!curtain.contains(document.activeElement))setOpen(false);},800);
+ }
+ curtain.addEventListener('pointerenter',e=>{
+   if(mobile||e.pointerType==='touch'||blockedHover)return;
+   clearTimeout(closeTimer);
+   if(!isOpen())hoverTimer=setTimeout(()=>{if(!blockedHover&&curtain.matches(':hover'))setOpen(true);},180);
+ });
+ curtain.addEventListener('pointerleave',e=>{
+   if(mobile||e.pointerType==='touch')return;
+   blockedHover=false;clearTimeout(hoverTimer);scheduleClose();
+ });
+ handle.addEventListener('click',()=>{
+   if(mobile&&Date.now()<suppressClickUntil)return;
+   if(isOpen())closeExplicitly();else openPinned();
+ });
+ // A downward gesture on the visible navigation reveals the menu and leaves it open.
  navigation.addEventListener('touchstart',e=>{
    if(!mobile||e.touches.length!==1)return;
+   suppressClickUntil=0;
    const t=e.touches[0];
-   if(curtain.classList.contains('is-closed')){start={id:t.identifier,x:t.clientX,y:t.clientY};}
+   start=isOpen()?null:{id:t.identifier,x:t.clientX,y:t.clientY};
    mobileTouch=true;
  },{passive:true});
- navigation.addEventListener('click',e=>{if(mobile&&Date.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});
+ navigation.addEventListener('click',e=>{
+   if(mobile&&Date.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation();}
+ },{capture:true});
  navigation.addEventListener('touchmove',e=>{
    if(!start)return;
    const t=Array.from(e.touches).find(t=>t.identifier===start.id);if(!t)return;
    const dy=t.clientY-start.y,dx=t.clientX-start.x;
    if(dy>Math.abs(dx)&&dy>5&&e.cancelable)e.preventDefault();
-   if(dy>=24&&dy>Math.abs(dx)){start=null;suppressClickUntil=Date.now()+800;revealMobile();}
+   if(dy>=24&&dy>Math.abs(dx)){start=null;suppressClickUntil=Date.now()+800;openPinned();}
  },{passive:false});
  function releaseTouch(e){if(!e.touches.length){mobileTouch=false;start=null;if(suppressClickUntil>Date.now())suppressClickUntil=Date.now()+500;}}
- window.addEventListener('touchend',releaseTouch,{passive:true});window.addEventListener('touchcancel',releaseTouch,{passive:true});
- curtain.addEventListener('focusout',()=>{if(desktop.matches)scheduleClose();});
- curtain.addEventListener('keydown',e=>{if(e.key==='Escape'){handle.focus();setOpen(false);}});
- // Show navigation initially for orientation, then retract when not in use.
- if(desktop.matches)timer=setTimeout(()=>{if(!curtain.matches(':hover')&&!curtain.contains(document.activeElement))setOpen(false);},2000);
- else mobileClose(2000);
+ window.addEventListener('touchend',releaseTouch,{passive:true});
+ window.addEventListener('touchcancel',releaseTouch,{passive:true});
+ curtain.addEventListener('focusout',()=>{if(!mobile)scheduleClose();});
+ curtain.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){e.preventDefault();handle.focus();closeExplicitly();}});
+ // Five seconds for orientation; manual opening is not subject to a timer.
+ setOpen(isOpen());
+ function finishInitial(){
+   if(!initial)return;
+   if(mobile&&mobileTouch){initialTimer=setTimeout(finishInitial,150);return;}
+   endInitial();
+   if(!pinned&&!curtain.contains(document.activeElement)&&(mobile||!curtain.matches(':hover')))setOpen(false);
+ }
+ initialTimer=setTimeout(finishInitial,5000);
  // Detail pages use ordinary links back to the Science section.
  if (!document.querySelector('#research.science-section')) return;
  const tabs=[...document.querySelectorAll('.science-tabs a')];
