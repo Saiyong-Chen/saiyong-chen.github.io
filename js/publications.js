@@ -2,6 +2,14 @@
 (() => {
   const publications = [
     {
+      year: 2026,
+      authors: ['Ma M', 'Chen S', 'Jiao X', 'Xiao L'],
+      title: 'Single-Cell Morpho-Electric Dataset of Mouse PVN Oxytocin Neurons Across Sex, Anatomical Axis, and Feeding States',
+      journal: 'Neuroscience Bulletin', details: 'published online 9 December 2026',
+      doi: '10.1007/s12264-026-01758-4', contribution: 'Co-first author',
+      datasetUrl: 'https://www.scidb.cn/en/detail?dataSetId=acb3efb296b94002983ad1c9aa0fb85f'
+    },
+    {
       year: 2024,
       authors: ['Wang Y', 'Xu H', 'Chen S', 'Chen J', 'Zheng Q', 'Ma Y', 'Zhao X', 'Shi Y', 'Xiao L'],
       title: "Oxytocin Protects Nigrostriatal Dopamine Signal via Activating GABAergic Circuit in the MPTP-Induced Parkinson's Disease Model",
@@ -66,6 +74,14 @@
       const contribution = document.createElement('div');
       contribution.className = 'publication-contribution';
       contribution.textContent = paper.contribution;
+      if (paper.datasetUrl) {
+        const dataset = document.createElement('a');
+        dataset.href = paper.datasetUrl;
+        dataset.target = '_blank';
+        dataset.rel = 'noopener noreferrer';
+        dataset.textContent = 'Open dataset';
+        contribution.append(' · ', dataset);
+      }
       article.append(contribution);
     }
     group.append(article);
